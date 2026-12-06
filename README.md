@@ -107,12 +107,12 @@ Android 에뮬레이터에서 시연용 계정으로 로그인하고 목표 생�
 
 목표 저장 뒤 AI 실행 코스를 자동 생성하는 단계는 로컬 확인 중 오류가 발생했습니다. 이 화면들을 완성된 전체 흐름의 증명으로 제시하지 않고, 현재 확인한 구현과 남은 점검 범위를 분리해 설명합니다. 앱 화면 상단의 톱니 버튼은 Expo 개발 환경의 도구입니다.
 
-## 저장소
+## 코드 보기
 
-소스 저장소는 현재 비공개입니다. 코드 열람이 필요하면 접근 권한을 부여해 공유할 수 있습니다.
+[사용자 앱·백엔드·관리자 웹 공개 코드](https://github.com/fevvbbwg/checkinclub-source)를 한 저장소에 묶었습니다. 이 공개 사본은 현재 코드만 담았고, 원래 개발 저장소의 Git 기록과 로컬 비밀 설정은 제외했습니다.
 
-| 구성 | 저장소 |
+| 구성 | 코드 |
 | --- | --- |
-| 사용자 앱 | [checkinclub-app](https://github.com/fevvbbwg/checkinclub-app) |
-| 백엔드 | [checkinclub-backend](https://github.com/fevvbbwg/checkinclub-backend) |
-| 관리자 웹 | [checkinclub-admin](https://github.com/fevvbbwg/checkinclub-admin) |
+| 사용자 앱 | [Expo 앱 소스](https://github.com/fevvbbwg/checkinclub-source/tree/main/app) |
+| 백엔드 | [Spring Boot 소스](https://github.com/fevvbbwg/checkinclub-source/tree/main/backend) |
+| 관리자 웹 | [Next.js 소스](https://github.com/fevvbbwg/checkinclub-source/tree/main/admin) |
