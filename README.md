@@ -4,6 +4,12 @@
 
 목표를 세우는 순간보다 어려운 건 **오늘 뭘 해야 할지 정하고, 며칠 놓친 뒤 다시 시작하는 일**임. CheckInClub은 목표를 실행할 행동으로 나누고, 체크인과 크루 활동으로 계속 이어가도록 만든 앱임. 관리자는 같은 서버의 활동 기록과 신고를 보며 서비스를 운영함.
 
+### 팀 프로젝트에서 내가 맡은 일
+
+- **관리자 웹과 API 연동** — 회원·크루·체크인 운영 화면의 조회와 조치 흐름을 정리하고, 백엔드의 관리자 통계·크루 피드 API를 개선함. [관리자 코드](https://github.com/fevvbbwg/checkinclub-source/tree/main/admin) · [백엔드 코드](https://github.com/fevvbbwg/checkinclub-source/tree/main/backend)
+- **사용자 앱의 실행 흐름 개선** — AI 코스 생성 요청이 시간 제한으로 끊기고, 행동 상세에서 오늘의 체크인 할 일 ID가 비어 있던 문제를 수정함. [앱 요청 코드](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/services/ActionService.ts) · [할 일 생성 코드](https://github.com/fevvbbwg/checkinclub-source/blob/main/backend/src/main/java/com/checkinclub/checkinclub_back/domain/personal/action/service/ActionService.java)
+- **실제 동작 확인** — Android 에뮬레이터에서 코스 선택 후 체크인 완료까지 확인하고, 앱 타입 검사와 백엔드 테스트를 통과함. [체크인 완료 화면](screenshots/app-checkin-complete.png)
+
 > **사용자 앱** Expo · React Native · TypeScript<br>
 > **백엔드** Java 21 · Spring Boot · PostgreSQL<br>
 > **관리자 웹** Next.js · SSE<br>
