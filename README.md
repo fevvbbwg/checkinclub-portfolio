@@ -1,118 +1,154 @@
 # CheckInClub
 
-**작은 목표를 매일의 실행으로 이어가고, 그 과정을 함께 운영하는 서비스**
+### 목표를 오늘의 행동으로 바꾸는 AI 코칭 서비스
 
-사용자는 목표를 세우고 체크인하며 크루에서 활동합니다. 운영자는 관리자 웹에서 회원·체크인·신고 현황을 확인하고 필요한 조치를 합니다. 이 페이지는 실제 Android 에뮬레이터의 사용자 앱 화면과 로컬 관리자 웹 화면을 함께 보여주는 프로젝트 소개입니다.
+목표를 세우는 순간보다 어려운 건 **오늘 뭘 해야 할지 정하고, 며칠 놓친 뒤 다시 시작하는 일**임. CheckInClub은 목표를 실행할 행동으로 나누고, 체크인과 크루 활동으로 계속 이어가도록 만든 앱임. 관리자는 같은 서버의 활동 기록과 신고를 보며 서비스를 운영함.
 
-> **Expo 사용자 앱 · Spring Boot API · Next.js 관리자 웹 · PostgreSQL**  
-> 화면 속 계정·목표·크루·수치는 로컬 시연용 데이터입니다.
+> **사용자 앱** Expo · React Native · TypeScript<br>
+> **백엔드** Java 21 · Spring Boot · PostgreSQL<br>
+> **관리자 웹** Next.js · SSE<br>
+> **AI** GPT 모델(Tigris AI+ 게이트웨이) → Llama 3.3 70B(Groq) → Llama 3(Ollama) 대체 경로
 
-## 한눈에 보는 사용 흐름
+[사용자 앱 코드](https://github.com/fevvbbwg/checkinclub-source/tree/main/app) · [백엔드 코드](https://github.com/fevvbbwg/checkinclub-source/tree/main/backend) · [관리자 웹 코드](https://github.com/fevvbbwg/checkinclub-source/tree/main/admin) · [앱 기능 자세히](USER_APP.md)
+
+---
+
+## 한 장으로 보는 서비스
+
+| 사용자 앱 | 관리자 웹 |
+| :---: | :---: |
+| <img src="screenshots/app-home.png" width="290" alt="CheckInClub 사용자 앱 홈 화면"> | <img src="screenshots/admin-dashboard.jpg" width="600" alt="CheckInClub 관리자 운영 대시보드"> |
+| 목표를 만들고, 실행하고, 함께 이어감 | 활동과 신고를 살피고 필요한 조치를 함 |
+
+**핵심 흐름**　목표 입력 → 생활 패턴 파악 → 실행 코스 선택 → 오늘의 체크인 → 기록·크루·AI 회고
+
+앱과 관리자 웹은 동일한 Spring Boot API와 PostgreSQL 데이터를 사용함. 서버가 변경 알림을 보내면 관리자 웹이 관련 조회 API를 다시 호출해 최신 상태를 표시하는 구조임. 아래 캡처는 실제 Android 에뮬레이터와 로컬 관리자 웹에서 촬영했으며, 데이터는 개발 환경의 시연용 계정 기준임.
+
+---
+
+## 01. 사용자 앱을 화면으로 따라가기
+
+### 홈 — 오늘 할 일을 찾는 출발점
+
+<img src="screenshots/app-home.png" width="300" alt="홈: 인사, 활동 지표, 목표와 체크인 메뉴">
+
+홈에서 연속 기록·에너지·달성률을 보고 목표 관리, 체크인, 피드, 크루, AI 코치로 이동함. 오늘 할 일이 없을 때도 빈 화면으로 두지 않고 휴식 안내를 보여줌. 홈 숫자는 고정 문구가 아니라 서버 응답을 읽어 표시함.
+
+### 목표 — 막연한 결심을 실행 가능한 조건으로
+
+| 1. 목표 입력 | 2. 저장된 목표 | 3. 진행 상황 |
+| :---: | :---: | :---: |
+| <img src="screenshots/app-goal.png" width="260" alt="목표 이름과 기간을 입력하는 화면"> | <img src="screenshots/app-goals.png" width="260" alt="진행 중인 목표 목록"> | <img src="screenshots/app-goal-detail.png" width="260" alt="목표 상세 진행 화면"> |
+| 목표 문장·시작일·마감일을 정함 | 서버에 저장한 목표를 다시 찾음 | 기간·체크인 수·트랙 진행률을 봄 |
+
+목표는 이름만 저장하고 끝나지 않음. 설계 흐름은 **목표 점검 → 생활·가능 시간·취약 시간 등의 설문 → AI 추가 질문 → 실행 코스 후보 → 사용자 선택**으로 이어짐. AI가 제안한 코스가 마음에 들지 않으면 다시 추천받거나 직접 행동을 만들 수 있게 설계함. 시연 계정에서는 목표 저장·조회까지 확인했고, 코스 후보 생성 단계는 오류가 나 추가 점검 중임.
+
+<details>
+<summary><strong>목표가 루틴이 되는 설계도 보기</strong></summary>
+
+![목표 입력부터 코스 선택과 오늘의 체크인까지 이어지는 앱 설계도](diagrams/goal-to-routine.svg)
+
+설계도는 앱 프로젝트의 목표 생성 설계 자료를 포트폴리오에 옮긴 것임. 전체 경로를 설명하며, 이 시연 계정에서 모든 단계를 통과했다는 뜻은 아님.
+
+</details>
+
+### 크루 — 혼자 하는 목표를 함께 이어가기
+
+| 내 크루 | 크루 상세 |
+| :---: | :---: |
+| <img src="screenshots/app-crew.png" width="280" alt="아침 걷기 크루가 보이는 목록"> | <img src="screenshots/app-crew-detail.png" width="280" alt="아침 걷기 크루 상세와 탭"> |
+
+시연용 **‘아침 걷기 크루’**를 서버에 만든 뒤 앱의 목록과 상세에 표시되는 것을 확인함. 상세에서는 멤버·피드·공지·분석·내 코스로 이동함. 크루 활동을 목표 수행과 분리된 장식이 아니라, 계속할 이유를 만드는 공간으로 둠. 현재 캡처의 크루는 멤버 1명의 초기 상태임.
+
+### AI 코치 — 기록을 다음 행동의 근거로
+
+| AI 코치 메뉴 | 오늘의 브리핑 |
+| :---: | :---: |
+| <img src="screenshots/app-coach.png" width="280" alt="브리핑, 분석, 재설계, 대화가 있는 AI 코치 메뉴"> | <img src="screenshots/app-briefing.png" width="280" alt="설문 근거를 보여주는 오늘의 브리핑 화면"> |
+
+코치 메뉴에는 브리핑·분석·재설계·대화가 있음. 브리핑 화면은 단순한 격려 문구 대신 **“왜 이렇게 판단했나요”**에서 설문 등 판단에 쓴 근거를 보여줌. 사진 속 브리핑은 실제로 앱에서 조회한 화면이지만, 오늘의 할 일이 아직 없는 시연 계정이어서 `0개`로 표시됨.
+
+---
+
+## 02. AI를 어디에, 어떻게 썼나
+
+### 목표 설계: 사용자의 말을 행동 후보로
+
+앱 설계도에는 목표를 구체화하는 세 구간이 있음.
+
+1. **목표 점검** — 입력한 목표가 측정 가능한지 확인하고, 지표·단위·기간을 더 구체적으로 제안함.
+2. **맥락 수집** — 기본 설문과 AI 추가 질문으로 가능한 시간, 자주 실패하는 상황, 동기를 모음.
+3. **코스 제안** — 모은 조건으로 여러 행동 코스를 제안하고, 사용자가 선택·재추천·직접 만들기 중 결정함.
+
+이 흐름은 [앱 목표 생성 화면·훅](https://github.com/fevvbbwg/checkinclub-source/tree/main/app/src/hooks/goal)과 [서버 목표 서비스](https://github.com/fevvbbwg/checkinclub-source/tree/main/backend/src/main/java/com/checkinclub/checkinclub_back/domain/personal/goal/service)에 연결됨. **AI가 사용자를 대신해 목표를 확정하지 않고 선택지를 제공**하도록 설계함.
+
+### 코칭: 계산과 문장을 나눔
+
+오늘의 브리핑에서 **할 일 분량과 우선순위는 서버 규칙으로 계산**함. AI는 계산 결과와 허용된 사용자 맥락을 참고해 설명 문장을 작성함. 문장이 검증을 통과하지 못하거나 모델 호출에 실패하면 규칙 기반 문장으로 대체함. 같은 판단 결과에는 저장된 브리핑을 재사용하고, 판단이 달라질 때 새 문장을 생성함. 이 방식은 [BriefingService](https://github.com/fevvbbwg/checkinclub-source/blob/main/backend/src/main/java/com/checkinclub/checkinclub_back/domain/ai/coach/briefing/BriefingService.java)에서 확인할 수 있음.
+
+화면의 **근거 보기**, 서버의 **모델 호출 기록·프롬프트 버전**은 왜 그 제안이 나왔는지 추적하기 위한 설계임. AI 문장이 맞지 않으면 사용자가 의견을 남기는 화면도 앱에 둠.
+
+### 사용 모델과 대체 경로
+
+| 순서 | 코드에 설정된 모델 | 역할 |
+| --- | --- | --- |
+| 우선 | Tigris AI+ 게이트웨이의 GPT (`gpt-6-sol` 기본값) | 키가 설정돼 있을 때 외부 모델 호출 |
+| 대체 1 | Groq의 `llama-3.3-70b-versatile` | 우선 경로 미설정 또는 실패 시 호출 |
+| 대체 2 | 로컬 Ollama의 `llama3` | 외부 호출이 모두 실패한 경우 사용 |
+
+모델 선택 순서는 [CloudLlmClient](https://github.com/fevvbbwg/checkinclub-source/blob/main/backend/src/main/java/com/checkinclub/checkinclub_back/infra/ai/client/CloudLlmClient.java)와 [OllamaAIService](https://github.com/fevvbbwg/checkinclub-source/blob/main/backend/src/main/java/com/checkinclub/checkinclub_back/infra/ollama/OllamaAIService.java)에 근거함. **실제로 호출되는 모델은 실행 환경의 키와 서버 상태에 따라 달라짐.** 설정 파일에 Gemini 항목도 있지만 현재 주 호출 경로라고 소개하지 않음.
+
+---
+
+## 03. 기술이 사용자 경험으로 이어지는 방식
 
 ```mermaid
 flowchart LR
-    A[목표 설정] --> B[실행 계획 확인]
-    B --> C[오늘의 행동 체크인]
-    C --> D[기록과 피드]
-    D --> E[크루 활동]
-    D --> F[신고]
-    C --> G[(서버 저장)]
-    E --> G
-    F --> G
-    G --> H[관리자 대시보드]
-    H --> I[피드·회원·신고 확인 및 조치]
+  U[Expo 사용자 앱] -->|로그인·목표·체크인·크루| API[Spring Boot API]
+  API --> DB[(PostgreSQL)]
+  API --> AI[AI 호출 경로]
+  A[Next.js 관리자 웹] -->|권한 확인 후 조회·조치| API
+  API -. 변경 알림 SSE .-> A
+  A -->|알림 후 최신 데이터 재조회| API
 ```
 
-앱의 변경은 서버에 저장됩니다. 관리자가 보고 있는 관련 화면은 서버의 변경 알림을 받아 최신 데이터를 다시 조회하도록 설계했습니다. 화면별 갱신 방식은 다를 수 있어 모든 메뉴의 즉시 갱신을 보장하는 표현은 사용하지 않습니다.
+| 영역 | 쓴 기술 | 이 프로젝트에서 하는 일 |
+| --- | --- | --- |
+| 사용자 앱 | Expo, React Native, Expo Router, TypeScript | 화면 이동과 모바일 인터랙션, API 응답 타입 관리 |
+| 통신 | Axios, REST API | 목표·체크인·크루·코칭 데이터를 서버와 주고받음 |
+| 서버 | Java 21, Spring Boot, Spring Security, JPA | 로그인/JWT, 업무 규칙, 관리자 권한 검사, AI 호출 |
+| 데이터 | PostgreSQL | 사용자 활동과 관리자 조치의 공통 원본 저장 |
+| 관리자 웹 | Next.js, React | 활동·신고·요청·통계 조회와 운영 조치 |
+| 갱신 | Server-Sent Events(SSE) | 변경 신호를 받은 관리 화면이 최신 데이터를 재조회 |
 
-## 1. 사용자가 목표를 만들고 이어가는 화면
+SSE로 화면에 전체 데이터를 밀어 넣는 구조가 아님. 서버가 **무엇이 바뀌었는지 알리고**, 관리자 웹이 **권한이 확인된 API에서 최신 데이터를 다시 읽음**. 사용자 앱과 운영 화면의 관계를 분명하게 유지하기 위한 선택임.
 
-앱은 **목표 설정 → 실행 코스 선택 → 오늘의 체크인 → 기록·크루·회고** 순서로 설계했습니다. 각 단계가 별도 화면이지만 같은 계정의 목표와 활동 기록을 이어서 사용합니다. 아래는 Android 에뮬레이터에서 직접 연 화면입니다.
+---
 
-### 홈에서 오늘 할 일을 찾고 목표를 설정
+## 04. 사용자 활동을 운영하는 화면
 
-<table>
-  <tr>
-    <td align="center"><img src="screenshots/app-home.png" width="260" alt="사용자 앱 홈" /></td>
-    <td align="center"><img src="screenshots/app-goal.png" width="260" alt="목표 입력" /></td>
-    <td align="center"><img src="screenshots/app-goals.png" width="260" alt="저장된 목표" /></td>
-  </tr>
-  <tr>
-    <td><b>① 홈</b><br />연속 기록·에너지·달성률을 보고 목표, 체크인, 피드, 크루로 이동합니다. 오늘 할 일이 없을 때는 휴식 안내를 보여줍니다.</td>
-    <td><b>② 목표 입력</b><br />목표 문장과 기간을 입력합니다. 이후 목표 점검과 생활 패턴 설문을 거쳐 실행 코스를 요청합니다. 사진은 저장 전 화면입니다.</td>
-    <td><b>③ 목표 관리</b><br />실제로 저장한 ‘매일 아침 30분 걷기’가 진행 중 목록에 나타납니다. 진행률, 남은 기간과 관련 메뉴를 볼 수 있습니다.</td>
-  </tr>
-</table>
+| 운영 대시보드 | 기간별 신고·처리 통계 |
+| :---: | :---: |
+| <img src="screenshots/admin-dashboard.jpg" width="620" alt="미처리 업무와 지표가 보이는 관리자 대시보드"> | <img src="screenshots/admin-report-stats.jpg" width="620" alt="기간별 신고 접수와 처리 상태 통계"> |
 
-### 목표 진행 상황을 한눈에
+대시보드는 미처리 신고, 회원 요청, 앱 의견을 우선 보여줌. 통계는 접수와 처리 추이를 기간별로 읽게 함. 사용자가 앱에서 체크인·피드·신고를 남기면 서버에 기록되고, 관리자는 해당 목록에서 확인·조치함. 위 두 캡처는 앱 화면과 다른 시점에 촬영했으므로 **한 번의 연속 동작을 증명하는 사진으로 쓰지 않음**.
 
-<img src="screenshots/app-goal-detail.png" width="300" alt="걷기 목표의 상세 진행 상황" />
+---
 
-목표 상세에서는 트랙 형태로 진행률을 보여주고 시작일, 마감일, 체크인 횟수를 모아 봅니다. 시연용 목표는 저장됐지만 실행 코스 생성 단계가 완료되지 않아 진행률은 0%입니다.
+## 05. 확인한 범위와 남은 점검
 
-### 크루에서 함께하기
+**직접 확인함** — Android 에뮬레이터 로그인, 목표 저장·조회, 크루 생성 후 앱 표시, AI 브리핑 조회, 로컬 관리자 대시보드·통계 표시.
 
-<table>
-  <tr>
-    <td align="center"><img src="screenshots/app-crew.png" width="270" alt="아침 걷기 크루가 보이는 목록" /></td>
-    <td align="center"><img src="screenshots/app-crew-detail.png" width="270" alt="아침 걷기 크루 상세" /></td>
-  </tr>
-  <tr>
-    <td><b>④ 내 크루</b><br />시연용 ‘아침 걷기 크루’를 서버에 만든 뒤 앱 목록에 나타나는지 확인했습니다.</td>
-    <td><b>⑤ 크루 상세</b><br />소개, 멤버 수와 대시보드·피드·멤버·분석·공지·내 코스 메뉴를 확인했습니다. 현재는 모집 중인 1인 크루입니다.</td>
-  </tr>
-</table>
+**추가 점검 중** — 시연 계정의 목표 저장 뒤 AI 실행 코스 후보 생성에서 오류가 발생함. 이 계정으로 체크인 제출까지 이어지는 장면은 촬영하지 못함. 외부 설정이 필요한 실제 휴대폰 푸시 수신도 이 포트폴리오에서 검증했다고 주장하지 않음.
 
-### AI 코치 메뉴
+캡처의 계정·목표·크루·수치는 개발용 데이터임. 앱 화면 상단의 회색 톱니는 Expo 개발 도구임.
 
-<img src="screenshots/app-coach.png" width="300" alt="AI 코치 기능 메뉴" />
+---
 
-AI 브리핑, 분석, 재설계, 대화와 주간 회고로 가는 시작 화면입니다. 캡처는 **메뉴 표시만 확인한 장면**입니다. 분석 결과까지 전부 검증한 것으로 소개하지 않습니다.
+### 더 살펴보기
 
-**[사용자 앱의 화면별 동작과 서버 연결 자세히 보기 →](USER_APP.md)**
+- [사용자 앱 화면별 동작과 서버 접점](USER_APP.md)
+- [공개 소스: 앱·백엔드·관리자 웹](https://github.com/fevvbbwg/checkinclub-source)
+- [목표 → 루틴 설계 다이어그램](diagrams/goal-to-routine.svg)
 
-## 2. 운영자가 같은 서비스를 살피는 화면
-
-### 운영 대시보드
-
-![미처리 신고와 회원 요청을 모아 보여주는 관리자 대시보드](screenshots/admin-dashboard.jpg)
-
-미처리 신고, 회원 요청, 앱 의견과 최근 운영 현황을 첫 화면에 모았습니다. 운영자가 확인할 항목을 찾아 처리 화면으로 이동하는 출발점입니다.
-
-### 신고·요청 통계
-
-![기간별 신고 건수와 처리 현황을 보여주는 관리자 통계](screenshots/admin-report-stats.jpg)
-
-기간별 신고 접수와 처리 상태, 반복 신고 대상을 집계합니다. 수치를 눌러 관련 목록으로 이동할 수 있습니다. 이 캡처의 수치는 로컬 개발 환경의 기록입니다.
-
-## 화면 뒤의 연결
-
-```mermaid
-flowchart LR
-    U[Expo 앱] -->|로그인·목표·체크인·신고| API[Spring Boot API]
-    API --> DB[(PostgreSQL)]
-    A[Next.js 관리자 웹] -->|권한 확인 후 조회·조치| API
-    API -->|변경 알림 SSE| A
-    A -->|알림을 받으면 재조회| API
-```
-
-- **사용자 앱:** Expo Router와 React Native로 목표·체크인·피드·크루 화면을 구성했습니다.
-- **백엔드:** 사용자와 관리자 API가 같은 원본 데이터를 읽고 씁니다. 관리자 요청은 별도 권한 검사를 거칩니다.
-- **관리자 웹:** 운영 현황을 요약하고, 신고·회원 요청·체크인·크루 등으로 이동해 조회와 조치를 이어갑니다.
-- **갱신 방식:** SSE는 변경 신호를 전달하고, 실제 목록과 통계는 권한이 확인된 API에서 다시 읽습니다.
-
-## 구현과 확인 범위
-
-Android 에뮬레이터에서 시연용 계정으로 로그인하고 목표 생성과 크루 표시를 확인했습니다. 관리자 대시보드와 신고 통계는 실행 중인 로컬 웹을 촬영했습니다. 서로 다른 시점에 촬영한 화면이므로 위 앱 캡처의 한 동작이 바로 아래 관리자 수치가 되었다는 뜻은 아닙니다.
-
-목표 저장 뒤 AI 실행 코스를 자동 생성하는 단계는 로컬 확인 중 오류가 발생했습니다. 이 화면들을 완성된 전체 흐름의 증명으로 제시하지 않고, 현재 확인한 구현과 남은 점검 범위를 분리해 설명합니다. 앱 화면 상단의 톱니 버튼은 Expo 개발 환경의 도구입니다.
-
-## 코드 보기
-
-[사용자 앱·백엔드·관리자 웹 공개 코드](https://github.com/fevvbbwg/checkinclub-source)를 한 저장소에 묶었습니다. 이 공개 사본은 현재 코드만 담았고, 원래 개발 저장소의 Git 기록과 로컬 비밀 설정은 제외했습니다.
-
-| 구성 | 코드 |
-| --- | --- |
-| 사용자 앱 | [Expo 앱 소스](https://github.com/fevvbbwg/checkinclub-source/tree/main/app) |
-| 백엔드 | [Spring Boot 소스](https://github.com/fevvbbwg/checkinclub-source/tree/main/backend) |
-| 관리자 웹 | [Next.js 소스](https://github.com/fevvbbwg/checkinclub-source/tree/main/admin) |
+> 공개 소스는 현재 코드를 묶은 사본이며, 원래 개발 저장소의 Git 기록과 비밀 설정은 제외함.
