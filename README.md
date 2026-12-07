@@ -41,14 +41,21 @@
 | <img src="screenshots/app-goal.png" width="260" alt="목표 이름과 기간을 입력하는 화면"> | <img src="screenshots/app-goals.png" width="260" alt="진행 중인 목표 목록"> | <img src="screenshots/app-goal-detail.png" width="260" alt="목표 상세 진행 화면"> |
 | 목표 문장·시작일·마감일을 정함 | 서버에 저장한 목표를 다시 찾음 | 기간·체크인 수·트랙 진행률을 봄 |
 
-목표는 이름만 저장하고 끝나지 않음. 설계 흐름은 **목표 점검 → 생활·가능 시간·취약 시간 등의 설문 → AI 추가 질문 → 실행 코스 후보 → 사용자 선택**으로 이어짐. AI가 제안한 코스가 마음에 들지 않으면 다시 추천받거나 직접 행동을 만들 수 있게 설계함. 시연 계정에서는 목표 저장·조회까지 확인했고, 코스 후보 생성 단계는 오류가 나 추가 점검 중임.
+목표는 이름만 저장하고 끝나지 않음. 설계 흐름은 **목표 점검 → 생활·가능 시간·취약 시간 등의 설문 → AI 추가 질문 → 실행 코스 후보 → 사용자 선택**으로 이어짐. AI가 제안한 코스가 마음에 들지 않으면 다시 추천받거나 직접 행동을 만들 수 있게 설계함. Android 에뮬레이터에서 ‘매일 아침 30분 걷기’ 목표의 코스 후보를 생성하고, 한 코스를 선택해 세 가지 행동이 목표 상세에 나타나는 것까지 확인함.
+
+| 선택한 코스의 목표 진행 | 행동 상세 | 체크인 완료 |
+| :---: | :---: | :---: |
+| <img src="screenshots/app-goal-progress.png" width="260" alt="선택한 코스와 체크인 1회가 표시된 목표 상세"> | <img src="screenshots/app-action-detail.png" width="260" alt="스트레칭 행동의 인증 방법과 최근 기록"> | <img src="screenshots/app-checkin-complete.png" width="260" alt="실제 체크인 뒤 표시된 완료 화면"> |
+| 코스 선택 뒤 행동 3개가 생성됨 | 오늘의 할 일과 인증 방식을 확인함 | 5분 스트레칭 체크인 뒤 1일 연속·EXP가 표시됨 |
+
+체크인은 시연용 계정의 로컬 서버에 저장된 실제 기록임. 코스 후보 화면 자체는 이번에 저장하지 못했으므로 위 사진은 **선택 후 결과**를 보여줌.
 
 <details>
 <summary><strong>목표가 루틴이 되는 설계도 보기</strong></summary>
 
 ![목표 입력부터 코스 선택과 오늘의 체크인까지 이어지는 앱 설계도](diagrams/goal-to-routine.svg)
 
-설계도는 앱 프로젝트의 목표 생성 설계 자료를 포트폴리오에 옮긴 것임. 전체 경로를 설명하며, 이 시연 계정에서 모든 단계를 통과했다는 뜻은 아님.
+설계도는 앱 프로젝트의 목표 생성 설계 자료를 포트폴리오에 옮긴 것임. 이번 시연에서는 코스 생성·선택·체크인까지 확인했고, 리포트 등 이후 모든 경로를 확인한 것은 아님.
 
 </details>
 
@@ -78,7 +85,7 @@
 | AI 브리핑·리포트 | 왜 이런 제안을 받았는지 이해함 | 수치는 서버 규칙으로 계산하고, AI 문장과 판단 근거를 분리해 표시함 |
 | 프로필·차고 | 반복한 행동의 변화를 눈으로 확인함 | 연속 일수·EXP·차고 레벨·메달을 실제 활동 기록에 연결함 |
 
-현재 시연 계정에는 체크인 기록이 없어 체크인·피드·리포트의 결과 화면을 대표 이미지로 넣지 않았음. 위 기능의 구현 경로와 확인 범위는 **[사용자 앱 기능·설계 깊게 보기](APP_DEEP_DIVE.md)**에 화면·데이터·코드별로 적어 둠.
+시연 계정의 체크인 1건과 완료 화면은 확인함. 데이터가 쌓인 피드·리포트 결과는 이번에 촬영하지 않았음. 기능의 구현 경로와 확인 범위는 **[사용자 앱 기능·설계 깊게 보기](APP_DEEP_DIVE.md)**에 화면·데이터·코드별로 적어 둠.
 
 ---
 
@@ -101,6 +108,21 @@
 화면의 **근거 보기**, 서버의 **모델 호출 기록·프롬프트 버전**은 왜 그 제안이 나왔는지 추적하기 위한 설계임. AI 문장이 맞지 않으면 사용자가 의견을 남기는 화면도 앱에 둠.
 
 서버는 대화·브리핑·재설계·리포트처럼 **요청 목적에 따라 참고할 기록을 다르게 고름**. 후보 근거를 관련도·신뢰도·최신성으로 정렬해 최대 5줄만 모델에 넘김. 사용자 데이터를 전부 한 번에 붙이는 방식 대신, 필요한 근거를 고르고 화면에서 설명할 수 있게 만든 구조임. [선택 로직과 코칭 기능 상세](APP_DEEP_DIVE.md#ai를-설계한-방식)
+
+[ContextAssembler 실제 코드](https://github.com/fevvbbwg/checkinclub-source/blob/main/backend/src/main/java/com/checkinclub/checkinclub_back/domain/ai/brain/ContextAssembler.java)에서는 후보 근거에 점수를 매기고, 높은 순서로 제한함.
+
+```java
+double score = relevance * line.confidence() * recency(line.observedOn(), today);
+if (score >= MIN_SCORE) scored.add(new Scored(line, score));
+
+List<EvidenceLine> picked = scored.stream()
+        .sorted(Comparator.comparingDouble(Scored::score).reversed()
+                .thenComparing(s -> s.line().layer()))
+        .limit(MAX_LINES)
+        .map(Scored::line)
+        .sorted(Comparator.comparing(EvidenceLine::layer))
+        .toList();
+```
 
 ### 사용 모델과 대체 경로
 
@@ -137,6 +159,34 @@ flowchart LR
 
 SSE로 화면에 전체 데이터를 밀어 넣는 구조가 아님. 서버가 **무엇이 바뀌었는지 알리고**, 관리자 웹이 **권한이 확인된 API에서 최신 데이터를 다시 읽음**. 사용자 앱과 운영 화면의 관계를 분명하게 유지하기 위한 선택임.
 
+### 실제 코드로 본 연결 지점
+
+AI 코스 생성은 외부 모델 응답에 시간이 걸릴 수 있어, [앱의 코스 후보 요청](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/services/ActionService.ts)에만 120초 제한을 적용함. 공통 API 요청 제한을 늘리지 않아 일반 화면의 오류 감지는 그대로 유지함.
+
+```ts
+const response = await apiClient.post(
+    `/actions/${goalId}/actions/generate-candidates`,
+    null,
+    { params: userContext ? { userContext } : undefined, timeout: 120000 }
+);
+```
+
+[서버의 행동 상세 조회](https://github.com/fevvbbwg/checkinclub-source/blob/main/backend/src/main/java/com/checkinclub/checkinclub_back/domain/personal/action/service/ActionService.java)는 오늘 할 일을 먼저 준비한 뒤 `todayTaskId`를 돌려줌. 앱은 그 ID로 체크인을 제출함.
+
+```java
+dailyCheckinTaskService.createTodayTasksForUser(userId);
+LocalDate todayKst = LocalDate.now(ZoneId.of("Asia/Seoul"));
+Long todayTaskId = dailyCheckinTaskRepository
+        .findAllByActionIdAndUserIdAndTaskDate(actionId, userId, todayKst)
+        .stream()
+        .filter(t -> !t.isCompleted())
+        .map(t -> t.getId())
+        .findFirst()
+        .orElse(null);
+```
+
+위 코드는 흐름을 보여주는 발췌임. 전체 구현과 [오늘 할 일 ID 반환 테스트](https://github.com/fevvbbwg/checkinclub-source/blob/main/backend/src/test/java/com/checkinclub/checkinclub_back/domain/personal/action/service/ActionDetailTaskTest.java)는 공개 코드에서 볼 수 있음.
+
 ---
 
 ## 04. 사용자 활동을 운영하는 화면
@@ -151,9 +201,9 @@ SSE로 화면에 전체 데이터를 밀어 넣는 구조가 아님. 서버가 *
 
 ## 05. 확인한 범위와 남은 점검
 
-**직접 확인함** — Android 에뮬레이터 로그인, 목표 저장·조회, 크루 생성 후 앱 표시, AI 브리핑 조회, 로컬 관리자 대시보드·통계 표시.
+**직접 확인함** — Android 에뮬레이터 로그인, 목표 저장·조회, AI 코스 후보 생성·선택, 행동 상세, 체크인 완료와 서버 기록, 크루 생성 후 앱 표시, AI 브리핑 조회, 로컬 관리자 대시보드·통계 표시.
 
-**추가 점검 중** — 시연 계정의 목표 저장 뒤 AI 실행 코스 후보 생성에서 오류가 발생함. 이 계정으로 체크인 제출까지 이어지는 장면은 촬영하지 못함. 외부 설정이 필요한 실제 휴대폰 푸시 수신도 이 포트폴리오에서 검증했다고 주장하지 않음.
+**추가 점검 중** — 이번 계정에서 피드·리포트의 누적 데이터 화면과 관리자 화면의 동시 갱신 장면은 촬영하지 못함. 외부 설정이 필요한 실제 휴대폰 푸시 수신도 이 포트폴리오에서 검증했다고 주장하지 않음.
 
 캡처의 계정·목표·크루·수치는 개발용 데이터임. 앱 화면 상단의 회색 톱니는 Expo 개발 도구임.
 

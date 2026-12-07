@@ -19,7 +19,7 @@ flowchart LR
   G --> D
 ```
 
-이 그림은 [목표→루틴 설계도](diagrams/goal-to-routine.svg)와 현재 기능 구조를 한 바퀴로 줄인 것임. 이번 시연 계정에서는 코스 후보 생성 오류로 체크인 단계까지 연속 실행하지 못했음.
+이 그림은 [목표→루틴 설계도](diagrams/goal-to-routine.svg)와 현재 기능 구조를 한 바퀴로 줄인 것임. 이번 시연에서는 코스 후보 생성·선택과 실제 체크인 완료까지 이어졌음.
 
 ### 화면을 이렇게 배치한 이유
 
@@ -32,8 +32,8 @@ flowchart LR
 | 사용자가 보는 기능 | 사용 경험 | 앱·서버에서 처리하는 것 | 이번 캡처 |
 | --- | --- | --- | --- |
 | 홈 | 오늘 상태를 보고 다음 메뉴로 이동 | 홈 API의 연속 기록·에너지·달성률·차고 레벨 표시 | [홈](screenshots/app-home.png) 확인 |
-| 목표 만들기 | 목표·기간 입력 → 검증 → 설문 → 코스 후보 | 목표 문장과 생활 맥락 저장, 후보 생성·선택/직접 만들기 경로 | [입력](screenshots/app-goal.png), [목록](screenshots/app-goals.png), [상세](screenshots/app-goal-detail.png) 확인. 후보 단계 오류 |
-| 오늘의 체크인 | 행동에 맞는 인증을 채우고 기록 | 오늘의 할 일 ID, 메모·사진·측정값·인증 상태 저장 | 이 계정에서는 제출 미확인 |
+| 목표 만들기 | 목표·기간 입력 → 검증 → 설문 → 코스 후보 | 목표 문장과 생활 맥락 저장, 후보 생성·선택/직접 만들기 경로 | [입력](screenshots/app-goal.png), [목록](screenshots/app-goals.png), [코스 선택 후 상세](screenshots/app-goal-progress.png) 확인 |
+| 오늘의 체크인 | 행동에 맞는 인증을 채우고 기록 | 오늘의 할 일 ID, 메모·사진·측정값·인증 상태 저장 | [행동 상세](screenshots/app-action-detail.png), [완료 화면](screenshots/app-checkin-complete.png), 서버 기록 확인 |
 | 기록 | 내가 한 일을 여러 관점에서 돌아봄 | 통계·맵·타임라인·필름·캘린더·기록 탭 | 코드 확인, 데이터 있는 화면 미촬영 |
 | 크루 | 함께하는 사람의 활동을 보고 반응 | 멤버·피드, 좋아요·댓글·신고 API | [목록](screenshots/app-crew.png), [상세](screenshots/app-crew-detail.png) 확인. 피드 게시물 미촬영 |
 | AI 코치 | 오늘의 브리핑, 분석, 재설계, 대화 | 규칙 계산, 필요한 맥락 선택, 모델 호출, 결과 검증 | [메뉴](screenshots/app-coach.png), [브리핑](screenshots/app-briefing.png) 확인 |
@@ -44,13 +44,13 @@ flowchart LR
 
 목표 생성은 세 단계로 나눔. 먼저 목표 문장과 기간을 점검하고, 생활 패턴 설문과 추가 질문으로 가능한 시간·취약한 시간·과거 시도·동기를 모음. 그다음 여러 실행 코스 후보를 제안함. **재추천과 직접 만들기** 경로를 둬 사용자가 자기 계획을 고르게 함.
 
-이 흐름은 [목표 생성 훅](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/hooks/goal/useCreateGoal.ts)과 [목표 API 서비스](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/services/goalService.ts), [원본 설계 다이어그램](diagrams/goal-to-routine.svg)에 나타남. 앱 화면에서 직접 확인한 범위는 목표 저장·조회까지임.
+이 흐름은 [목표 생성 훅](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/hooks/goal/useCreateGoal.ts), [코스 후보 API](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/services/ActionService.ts), [원본 설계 다이어그램](diagrams/goal-to-routine.svg)에 나타남. 에뮬레이터에서 후보 생성 화면을 보고 한 코스를 선택한 뒤, 목표 상세의 세 행동을 확인함. 후보 화면 캡처는 저장하지 못했음.
 
 ### 2. 체크인 입력은 행동의 성격에 맞게 달라짐
 
 측정형 행동은 **숫자**가 필요하고, 인증 방법에 따라 **사진·메모**가 필수로 바뀜. 필수 입력이 빠지면 제출 버튼을 활성화하지 않음. 사진만 필요한 일과 숫자+사진이 필요한 일을 같은 양식으로 처리하지 않기 위한 설계임. 버튼을 누르면 바로 저장되는 대신 출발 확인 단계를 거침.
 
-근거: [CheckInModal](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/components/ui/checkin/CheckInModal.tsx)의 `verificationMethod`별 필수값 검사와 [체크인 서비스](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/services/checkinService.ts). 이번 계정에서는 실행 코스가 없어 실제 제출 장면은 확인하지 못함.
+근거: [CheckInModal](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/components/ui/checkin/CheckInModal.tsx)의 `verificationMethod`별 필수값 검사와 [체크인 서비스](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/services/checkinService.ts). 이번 시연에서는 ‘5분의 스트레칭’에 메모를 넣어 체크인했고, 완료 화면과 서버의 체크인 기록을 확인함.
 
 ### 3. 기록은 숫자와 장면을 모두 남김
 
@@ -68,7 +68,7 @@ flowchart LR
 
 홈과 프로필에 **연속 일수·에너지·체크인 수·차고 레벨**을 보여주고, 목표를 끝까지 달리면 결과에 따라 메달을 받을 수 있게 구성함. 차고에서는 EXP에 따라 차량이 열리고, 일부 차체 색은 연속 기록 조건과 연결됨. 빈 숫자를 임의로 채우지 않고 실제 계정의 상태를 표시함.
 
-근거: [프로필](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/components/ui/profile/ProfileView.tsx), [차고](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/app/profile/garage.tsx). 현재 포트폴리오 캡처의 시연 계정은 누적 체크인이 없어 성과 화면을 대표 이미지로 쓰지 않았음.
+근거: [프로필](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/components/ui/profile/ProfileView.tsx), [차고](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/app/profile/garage.tsx). 체크인 완료 화면에는 이번 활동의 1일 연속과 EXP가 보임. 장기간 누적 성과는 이번에 촬영하지 않았음.
 
 ## AI를 설계한 방식
 
@@ -133,8 +133,8 @@ sequenceDiagram
 
 ## 현재 공개 화면의 확인 범위
 
-- **실제 캡처**: Android 에뮬레이터의 홈·목표 입력·목표 목록/상세·크루 목록/상세·AI 코치 메뉴·브리핑, 로컬 관리자 웹의 대시보드·통계.
+- **실제 캡처**: Android 에뮬레이터의 홈·목표 입력·목표 목록/상세·코스 선택 후 목표·행동 상세·체크인 완료·크루 목록/상세·AI 코치 메뉴·브리핑, 로컬 관리자 웹의 대시보드·통계.
 - **코드로 확인한 기능**: 인증 방법별 체크인 입력, 기록의 여러 보기 방식, 크루 반응·댓글·신고, 리포트, 차고·메달, AI 근거 선택·동의·대체 문장.
-- **이번 시연에서 미확인**: 코스 후보 생성 오류 때문에 이 계정의 체크인 제출과 데이터가 쌓인 리포트·피드 화면을 연속 재현하지 못함. 실제 휴대폰 푸시 수신도 별도 설정이 필요함.
+- **이번 시연에서 미확인**: 데이터가 쌓인 리포트·피드 화면과 관리자 화면의 동시 갱신 장면은 촬영하지 못함. 실제 휴대폰 푸시 수신도 별도 설정이 필요함.
 
 이 문서는 코드를 근거로 **제품이 어떻게 설계·구현됐는지** 설명함. 검증하지 않은 결과를 성공 화면처럼 만들거나 성능 수치를 새로 지어내지 않음.
