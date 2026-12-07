@@ -9,7 +9,7 @@
 > **관리자 웹** Next.js · SSE<br>
 > **AI** GPT 모델(Tigris AI+ 게이트웨이) → Llama 3.3 70B(Groq) → Llama 3(Ollama) 대체 경로
 
-[사용자 앱 코드](https://github.com/fevvbbwg/checkinclub-source/tree/main/app) · [백엔드 코드](https://github.com/fevvbbwg/checkinclub-source/tree/main/backend) · [관리자 웹 코드](https://github.com/fevvbbwg/checkinclub-source/tree/main/admin) · [앱 기능 자세히](USER_APP.md)
+[사용자 앱 코드](https://github.com/fevvbbwg/checkinclub-source/tree/main/app) · [백엔드 코드](https://github.com/fevvbbwg/checkinclub-source/tree/main/backend) · [관리자 웹 코드](https://github.com/fevvbbwg/checkinclub-source/tree/main/admin) · [앱 기능·설계 깊게 보기](APP_DEEP_DIVE.md)
 
 ---
 
@@ -68,6 +68,18 @@
 
 코치 메뉴에는 브리핑·분석·재설계·대화가 있음. 브리핑 화면은 단순한 격려 문구 대신 **“왜 이렇게 판단했나요”**에서 설문 등 판단에 쓴 근거를 보여줌. 사진 속 브리핑은 실제로 앱에서 조회한 화면이지만, 오늘의 할 일이 아직 없는 시연 계정이어서 `0개`로 표시됨.
 
+### 화면을 넘어, 기능을 연결한 방법
+
+| 기능 | 사용자에게 중요한 이유 | 구현에서 눈여겨볼 점 |
+| --- | --- | --- |
+| 행동별 체크인 | 모든 목표에 같은 인증을 요구하지 않음 | 수행형·측정형과 인증 방식에 따라 사진·메모·숫자 필수값을 다르게 검사함 |
+| 기록 다시 보기 | 쌓인 기록을 숫자뿐 아니라 장면으로 기억함 | 통계·맵·타임라인·필름·캘린더·기록 탭을 제공함 |
+| 크루 피드 | 함께할 이유를 만들면서 문제가 생기면 처리함 | 좋아요·댓글과 함께 게시물 신고 → 관리자 처리 경로를 둠 |
+| AI 브리핑·리포트 | 왜 이런 제안을 받았는지 이해함 | 수치는 서버 규칙으로 계산하고, AI 문장과 판단 근거를 분리해 표시함 |
+| 프로필·차고 | 반복한 행동의 변화를 눈으로 확인함 | 연속 일수·EXP·차고 레벨·메달을 실제 활동 기록에 연결함 |
+
+현재 시연 계정에는 체크인 기록이 없어 체크인·피드·리포트의 결과 화면을 대표 이미지로 넣지 않았음. 위 기능의 구현 경로와 확인 범위는 **[사용자 앱 기능·설계 깊게 보기](APP_DEEP_DIVE.md)**에 화면·데이터·코드별로 적어 둠.
+
 ---
 
 ## 02. AI를 어디에, 어떻게 썼나
@@ -87,6 +99,8 @@
 오늘의 브리핑에서 **할 일 분량과 우선순위는 서버 규칙으로 계산**함. AI는 계산 결과와 허용된 사용자 맥락을 참고해 설명 문장을 작성함. 문장이 검증을 통과하지 못하거나 모델 호출에 실패하면 규칙 기반 문장으로 대체함. 같은 판단 결과에는 저장된 브리핑을 재사용하고, 판단이 달라질 때 새 문장을 생성함. 이 방식은 [BriefingService](https://github.com/fevvbbwg/checkinclub-source/blob/main/backend/src/main/java/com/checkinclub/checkinclub_back/domain/ai/coach/briefing/BriefingService.java)에서 확인할 수 있음.
 
 화면의 **근거 보기**, 서버의 **모델 호출 기록·프롬프트 버전**은 왜 그 제안이 나왔는지 추적하기 위한 설계임. AI 문장이 맞지 않으면 사용자가 의견을 남기는 화면도 앱에 둠.
+
+서버는 대화·브리핑·재설계·리포트처럼 **요청 목적에 따라 참고할 기록을 다르게 고름**. 후보 근거를 관련도·신뢰도·최신성으로 정렬해 최대 5줄만 모델에 넘김. 사용자 데이터를 전부 한 번에 붙이는 방식 대신, 필요한 근거를 고르고 화면에서 설명할 수 있게 만든 구조임. [선택 로직과 코칭 기능 상세](APP_DEEP_DIVE.md#ai를-설계한-방식)
 
 ### 사용 모델과 대체 경로
 
@@ -148,6 +162,7 @@ SSE로 화면에 전체 데이터를 밀어 넣는 구조가 아님. 서버가 *
 ### 더 살펴보기
 
 - [사용자 앱 화면별 동작과 서버 접점](USER_APP.md)
+- [사용자 앱 기능·AI 설계 깊게 보기](APP_DEEP_DIVE.md)
 - [공개 소스: 앱·백엔드·관리자 웹](https://github.com/fevvbbwg/checkinclub-source)
 - [목표 → 루틴 설계 다이어그램](diagrams/goal-to-routine.svg)
 
