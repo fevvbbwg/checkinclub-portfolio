@@ -126,10 +126,10 @@ sequenceDiagram
 
 | 화면과 흐름 | 공개 코드 |
 | --- | --- |
-| 홈 데이터 조회 | [홈 화면](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/app/main/MainScreen.tsx), [홈 서비스](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/services/HomeService.ts) |
-| 목표 점검·생성·코스 후보 | [목표 생성 훅](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/hooks/goal/useCreateGoal.ts), [목표 API](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/services/goalService.ts) |
-| 목표 목록과 진행 | [목표 관리 화면](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/app/goal/MyGoalsScreen.tsx) |
-| 체크인 저장과 피드 | [체크인 API](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/services/checkinService.ts), [피드 화면](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/app/checkin/CheckInFeedScreen.tsx) |
-| 크루와 반응·댓글 | [크루 화면 로직](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/hooks/crew/useMyCrew.tsx), [크루 API](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/services/CrewService.ts) |
+| 홈 데이터 조회 | [홈 화면](./app/src/app/main/MainScreen.tsx), [홈 서비스](./app/src/services/HomeService.ts) |
+| 목표 점검·생성·코스 후보 | [목표 생성 훅](./app/src/hooks/goal/useCreateGoal.ts), [목표 API](./app/src/services/goalService.ts) |
+| 목표 목록과 진행 | [목표 관리 화면](./app/src/app/goal/MyGoalsScreen.tsx) |
+| 체크인 저장과 피드 | [체크인 API](./app/src/services/checkinService.ts), [피드 화면](./app/src/app/checkin/CheckInFeedScreen.tsx) |
+| 크루와 반응·댓글 | [크루 화면 로직](./app/src/hooks/crew/useMyCrew.tsx), [크루 API](./app/src/services/CrewService.ts) |
 
 코드는 기능의 구현 위치를 보여줍니다. 위 시연 결과 표는 실제 에뮬레이터에서 이번에 확인한 동작만 표시합니다.

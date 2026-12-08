@@ -6,8 +6,8 @@
 
 ### 팀 프로젝트에서 내가 맡은 일
 
-- **관리자 웹과 API 연동** — 회원·크루·체크인 운영 화면의 조회와 조치 흐름을 정리하고, 백엔드의 관리자 통계·크루 피드 API를 개선함. [관리자 코드](https://github.com/fevvbbwg/checkinclub-source/tree/main/admin) · [백엔드 코드](https://github.com/fevvbbwg/checkinclub-source/tree/main/backend)
-- **사용자 앱의 실행 흐름 개선** — AI 코스 생성 요청이 시간 제한으로 끊기고, 행동 상세에서 오늘의 체크인 할 일 ID가 비어 있던 문제를 수정함. [앱 요청 코드](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/services/ActionService.ts) · [할 일 생성 코드](https://github.com/fevvbbwg/checkinclub-source/blob/main/backend/src/main/java/com/checkinclub/checkinclub_back/domain/personal/action/service/ActionService.java)
+- **관리자 웹과 API 연동** — 회원·크루·체크인 운영 화면의 조회와 조치 흐름을 정리하고, 백엔드의 관리자 통계·크루 피드 API를 개선함. [관리자 코드](./admin) · [백엔드 코드](./backend)
+- **사용자 앱의 실행 흐름 개선** — AI 코스 생성 요청이 시간 제한으로 끊기고, 행동 상세에서 오늘의 체크인 할 일 ID가 비어 있던 문제를 수정함. [앱 요청 코드](./app/src/services/ActionService.ts) · [할 일 생성 코드](./backend/src/main/java/com/checkinclub/checkinclub_back/domain/personal/action/service/ActionService.java)
 - **실제 동작 확인** — Android 에뮬레이터에서 코스 선택 후 체크인 완료까지 확인하고, 앱 타입 검사와 백엔드 테스트를 통과함. [체크인 완료 화면](screenshots/app-checkin-complete.png)
 
 > **사용자 앱** Expo · React Native · TypeScript<br>
@@ -15,7 +15,9 @@
 > **관리자 웹** Next.js · SSE<br>
 > **AI** GPT 모델(Tigris AI+ 게이트웨이) → Llama 3.3 70B(Groq) → Llama 3(Ollama) 대체 경로
 
-[사용자 앱 코드](https://github.com/fevvbbwg/checkinclub-source/tree/main/app) · [백엔드 코드](https://github.com/fevvbbwg/checkinclub-source/tree/main/backend) · [관리자 웹 코드](https://github.com/fevvbbwg/checkinclub-source/tree/main/admin) · [앱 기능·설계 깊게 보기](APP_DEEP_DIVE.md)
+화면 설명과 실제 코드를 이 저장소에 함께 정리함.
+
+[사용자 앱 코드](./app) · [백엔드 코드](./backend) · [관리자 웹 코드](./admin) · [앱 기능·설계 깊게 보기](APP_DEEP_DIVE.md)
 
 ---
 
@@ -105,17 +107,17 @@
 2. **맥락 수집** — 기본 설문과 AI 추가 질문으로 가능한 시간, 자주 실패하는 상황, 동기를 모음.
 3. **코스 제안** — 모은 조건으로 여러 행동 코스를 제안하고, 사용자가 선택·재추천·직접 만들기 중 결정함.
 
-이 흐름은 [앱 목표 생성 화면·훅](https://github.com/fevvbbwg/checkinclub-source/tree/main/app/src/hooks/goal)과 [서버 목표 서비스](https://github.com/fevvbbwg/checkinclub-source/tree/main/backend/src/main/java/com/checkinclub/checkinclub_back/domain/personal/goal/service)에 연결됨. **AI가 사용자를 대신해 목표를 확정하지 않고 선택지를 제공**하도록 설계함.
+이 흐름은 [앱 목표 생성 화면·훅](./app/src/hooks/goal)과 [서버 목표 서비스](./backend/src/main/java/com/checkinclub/checkinclub_back/domain/personal/goal/service)에 연결됨. **AI가 사용자를 대신해 목표를 확정하지 않고 선택지를 제공**하도록 설계함.
 
 ### 코칭: 계산과 문장을 나눔
 
-오늘의 브리핑에서 **할 일 분량과 우선순위는 서버 규칙으로 계산**함. AI는 계산 결과와 허용된 사용자 맥락을 참고해 설명 문장을 작성함. 문장이 검증을 통과하지 못하거나 모델 호출에 실패하면 규칙 기반 문장으로 대체함. 같은 판단 결과에는 저장된 브리핑을 재사용하고, 판단이 달라질 때 새 문장을 생성함. 이 방식은 [BriefingService](https://github.com/fevvbbwg/checkinclub-source/blob/main/backend/src/main/java/com/checkinclub/checkinclub_back/domain/ai/coach/briefing/BriefingService.java)에서 확인할 수 있음.
+오늘의 브리핑에서 **할 일 분량과 우선순위는 서버 규칙으로 계산**함. AI는 계산 결과와 허용된 사용자 맥락을 참고해 설명 문장을 작성함. 문장이 검증을 통과하지 못하거나 모델 호출에 실패하면 규칙 기반 문장으로 대체함. 같은 판단 결과에는 저장된 브리핑을 재사용하고, 판단이 달라질 때 새 문장을 생성함. 이 방식은 [BriefingService](./backend/src/main/java/com/checkinclub/checkinclub_back/domain/ai/coach/briefing/BriefingService.java)에서 확인할 수 있음.
 
 화면의 **근거 보기**, 서버의 **모델 호출 기록·프롬프트 버전**은 왜 그 제안이 나왔는지 추적하기 위한 설계임. AI 문장이 맞지 않으면 사용자가 의견을 남기는 화면도 앱에 둠.
 
 서버는 대화·브리핑·재설계·리포트처럼 **요청 목적에 따라 참고할 기록을 다르게 고름**. 후보 근거를 관련도·신뢰도·최신성으로 정렬해 최대 5줄만 모델에 넘김. 사용자 데이터를 전부 한 번에 붙이는 방식 대신, 필요한 근거를 고르고 화면에서 설명할 수 있게 만든 구조임. [선택 로직과 코칭 기능 상세](APP_DEEP_DIVE.md#ai를-설계한-방식)
 
-[ContextAssembler 실제 코드](https://github.com/fevvbbwg/checkinclub-source/blob/main/backend/src/main/java/com/checkinclub/checkinclub_back/domain/ai/brain/ContextAssembler.java)에서는 후보 근거에 점수를 매기고, 높은 순서로 제한함.
+[ContextAssembler 실제 코드](./backend/src/main/java/com/checkinclub/checkinclub_back/domain/ai/brain/ContextAssembler.java)에서는 후보 근거에 점수를 매기고, 높은 순서로 제한함.
 
 ```java
 double score = relevance * line.confidence() * recency(line.observedOn(), today);
@@ -138,7 +140,7 @@ List<EvidenceLine> picked = scored.stream()
 | 대체 1 | Groq의 `llama-3.3-70b-versatile` | 우선 경로 미설정 또는 실패 시 호출 |
 | 대체 2 | 로컬 Ollama의 `llama3` | 외부 호출이 모두 실패한 경우 사용 |
 
-모델 선택 순서는 [CloudLlmClient](https://github.com/fevvbbwg/checkinclub-source/blob/main/backend/src/main/java/com/checkinclub/checkinclub_back/infra/ai/client/CloudLlmClient.java)와 [OllamaAIService](https://github.com/fevvbbwg/checkinclub-source/blob/main/backend/src/main/java/com/checkinclub/checkinclub_back/infra/ollama/OllamaAIService.java)에 근거함. **실제로 호출되는 모델은 실행 환경의 키와 서버 상태에 따라 달라짐.** 설정 파일에 Gemini 항목도 있지만 현재 주 호출 경로라고 소개하지 않음.
+모델 선택 순서는 [CloudLlmClient](./backend/src/main/java/com/checkinclub/checkinclub_back/infra/ai/client/CloudLlmClient.java)와 [OllamaAIService](./backend/src/main/java/com/checkinclub/checkinclub_back/infra/ollama/OllamaAIService.java)에 근거함. **실제로 호출되는 모델은 실행 환경의 키와 서버 상태에 따라 달라짐.** 설정 파일에 Gemini 항목도 있지만 현재 주 호출 경로라고 소개하지 않음.
 
 ---
 
@@ -167,7 +169,7 @@ SSE로 화면에 전체 데이터를 밀어 넣는 구조가 아님. 서버가 *
 
 ### 실제 코드로 본 연결 지점
 
-AI 코스 생성은 외부 모델 응답에 시간이 걸릴 수 있어, [앱의 코스 후보 요청](https://github.com/fevvbbwg/checkinclub-source/blob/main/app/src/services/ActionService.ts)에만 120초 제한을 적용함. 공통 API 요청 제한을 늘리지 않아 일반 화면의 오류 감지는 그대로 유지함.
+AI 코스 생성은 외부 모델 응답에 시간이 걸릴 수 있어, [앱의 코스 후보 요청](./app/src/services/ActionService.ts)에만 120초 제한을 적용함. 공통 API 요청 제한을 늘리지 않아 일반 화면의 오류 감지는 그대로 유지함.
 
 ```ts
 const response = await apiClient.post(
@@ -177,7 +179,7 @@ const response = await apiClient.post(
 );
 ```
 
-[서버의 행동 상세 조회](https://github.com/fevvbbwg/checkinclub-source/blob/main/backend/src/main/java/com/checkinclub/checkinclub_back/domain/personal/action/service/ActionService.java)는 오늘 할 일을 먼저 준비한 뒤 `todayTaskId`를 돌려줌. 앱은 그 ID로 체크인을 제출함.
+[서버의 행동 상세 조회](./backend/src/main/java/com/checkinclub/checkinclub_back/domain/personal/action/service/ActionService.java)는 오늘 할 일을 먼저 준비한 뒤 `todayTaskId`를 돌려줌. 앱은 그 ID로 체크인을 제출함.
 
 ```java
 dailyCheckinTaskService.createTodayTasksForUser(userId);
@@ -191,7 +193,7 @@ Long todayTaskId = dailyCheckinTaskRepository
         .orElse(null);
 ```
 
-위 코드는 흐름을 보여주는 발췌임. 전체 구현과 [오늘 할 일 ID 반환 테스트](https://github.com/fevvbbwg/checkinclub-source/blob/main/backend/src/test/java/com/checkinclub/checkinclub_back/domain/personal/action/service/ActionDetailTaskTest.java)는 공개 코드에서 볼 수 있음.
+위 코드는 흐름을 보여주는 발췌임. 전체 구현과 [오늘 할 일 ID 반환 테스트](./backend/src/test/java/com/checkinclub/checkinclub_back/domain/personal/action/service/ActionDetailTaskTest.java)는 공개 코드에서 볼 수 있음.
 
 ---
 
@@ -219,7 +221,6 @@ Long todayTaskId = dailyCheckinTaskRepository
 
 - [사용자 앱 화면별 동작과 서버 접점](USER_APP.md)
 - [사용자 앱 기능·AI 설계 깊게 보기](APP_DEEP_DIVE.md)
-- [공개 소스: 앱·백엔드·관리자 웹](https://github.com/fevvbbwg/checkinclub-source)
 - [목표 → 루틴 설계 다이어그램](diagrams/goal-to-routine.svg)
 
-> 공개 소스는 현재 코드를 묶은 사본이며, 원래 개발 저장소의 Git 기록과 비밀 설정은 제외함.
+> 이 저장소의 `app/`, `backend/`, `admin/`은 공개용 코드 사본임. 원래 개발 저장소의 Git 기록과 비밀 설정은 제외함.
