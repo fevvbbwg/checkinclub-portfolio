@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">CheckInClub admin</title>
+  <desc id="desc">The operations console for activity, reports, and service health.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101725"/><stop offset="1" stop-color="#1a2947"/></linearGradient>
+    <linearGradient id="accent" x2="1" y2="1"><stop stop-color="#ff315e"/><stop offset="1" stop-color="#ff6b6b"/></linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="24" fill="url(#bg)"/>
+  <circle cx="1100" cy="-30" r="260" fill="#ff315e" opacity=".08"/>
+  <rect x="66" y="61" width="57" height="57" rx="17" fill="url(#accent)"/>
+  <path d="m82 88 11 11 17-21" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="141" y="96" fill="#ff91a7" font-size="19" font-family="Arial, sans-serif" font-weight="700" letter-spacing="4">03  /  OPERATIONS</text>
+  <text x="64" y="190" fill="#fff" font-size="66" font-family="Arial, sans-serif" font-weight="800" letter-spacing="-2">CheckInClub</text>
+  <text x="68" y="236" fill="#d9dfeb" font-size="23" font-family="Arial, sans-serif">See activity. Resolve issues. Keep things moving.</text>
+  <rect x="788" y="42" width="348" height="246" rx="20" fill="#0d1527" stroke="#45536d" stroke-width="2"/>
+  <path d="M788 83h348" stroke="#394860"/>
+  <circle cx="813" cy="63" r="6" fill="#ff4a6d"/><circle cx="833" cy="63" r="6" fill="#ffbc6b"/><circle cx="853" cy="63" r="6" fill="#58d6ac"/>
+  <rect x="807" y="104" width="74" height="164" rx="10" fill="#141e32"/>
+  <rect x="815" y="115" width="57" height="14" rx="7" fill="#ff315e"/>
+  <path d="M819 146h46M819 163h39M819 180h44M819 197h35M819 214h42" stroke="#67778e" stroke-width="6" stroke-linecap="round"/>
+  <rect x="897" y="104" width="219" height="65" rx="10" fill="#232032" stroke="#57324b"/>
+  <circle cx="921" cy="127" r="9" fill="#ff4265"/><path d="M940 127h94M909 150h160" stroke="#bd6e81" stroke-width="6" stroke-linecap="round"/>
+  <rect x="897" y="180" width="104" height="88" rx="10" fill="#1b2739"/>
+  <rect x="1012" y="180" width="104" height="88" rx="10" fill="#1b2739"/>
+  <path d="M916 248v-28m18 28v-40m18 40v-20m18 20v-33" stroke="#ff476c" stroke-width="9" stroke-linecap="round"/>
+  <path d="M1030 246h67M1030 226h54M1030 206h36" stroke="#77aaff" stroke-width="7" stroke-linecap="round"/>
+</svg>
