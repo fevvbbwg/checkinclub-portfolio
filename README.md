@@ -1,5 +1,7 @@
 # CheckInClub
 
+> 개인 개발 포트폴리오: [fevvbbwg Portfolio](https://fevvbbwg.github.io/checkinclub-portfolio/) — GitHub Pages 배포가 활성화되면 열 수 있습니다.
+
 ### 목표를 오늘의 행동으로 바꾸는 AI 코칭 서비스
 
 목표를 세우는 순간보다 어려운 건 **오늘 뭘 해야 할지 정하고, 며칠 놓친 뒤 다시 시작하는 일**임. CheckInClub은 목표를 실행할 행동으로 나누고, 체크인과 크루 활동으로 계속 이어가도록 만든 앱임. 관리자는 같은 서버의 활동 기록과 신고를 보며 서비스를 운영함.

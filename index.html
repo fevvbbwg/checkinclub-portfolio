@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121126" />
+    <meta name="description" content="이은재의 백엔드 개발자 이력서와 프로젝트 포트폴리오" />
+    <title>이은재 — Resume.app</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="desktop">
+      <header class="menubar">
+        <div class="menubar-left"><span class="apple-mark">●</span><strong>Resume</strong><span id="activeApp">About</span></div>
+        <div class="menubar-right"><span class="sys-icon">▰</span><span class="sys-icon">◔</span><span class="sys-icon">⌕</span><button id="themeToggle" class="theme-toggle" title="테마 전환" aria-label="테마 전환">☾</button><span id="clock" class="clock"></span></div>
+      </header>
+
+      <main class="desktop-area" aria-label="이은재 이력서 데스크톱">
+        <section class="window active" id="window-about" data-app="about" aria-label="About">
+          <div class="titlebar"><div class="traffic-lights"><button class="close" aria-label="닫기">×</button><button class="minimize" aria-label="최소화">−</button><button class="maximize" aria-label="최대화">↗</button></div><div class="title">♟ &nbsp;About — 이은재</div><span class="window-spacer"></span></div>
+          <div class="window-body">
+            <section class="panel" id="about">
+              <div class="panel-header"><div class="panel-breadcrumb">~/resume/about.md</div><div class="panel-title">About</div></div>
+              <article class="about-card">
+                <img class="about-avatar" src="https://avatars.githubusercontent.com/u/206641550?v=4" alt="이은재 GitHub 프로필 사진" />
+                <div class="about-main">
+                  <div class="about-name">이은재</div>
+                  <div class="about-role"><span>$ whoami →</span> Backend Developer</div>
+                  <p class="about-bio">Java·Spring Boot API와 관리자 서비스를 개발한 신입 백엔드 개발자입니다. 문서담을 혼자 만들며 승인된 자료의 근거를 추적하는 AI 검색·답변 흐름을 구현했습니다. 기능이 실제 데이터와 연결되고, 근거와 결과를 확인할 수 있는 서비스를 만들고 싶습니다.</p>
+                  <div class="about-meta"><span>🎓 경민대학교 컴퓨터소프트웨어학과</span><span>💻 신입 백엔드 개발자</span><span>⌘ GitHub 공개 프로젝트 3개</span></div>
+                  <div class="about-actions"><a class="btn primary" href="https://github.com/fevvbbwg" target="_blank" rel="noreferrer">⌘ GitHub</a><button class="btn" data-open="projects">▣ 프로젝트 보기</button></div>
+                </div>
+              </article>
+              <div class="window-status"><span><i></i> Open to opportunities</span><span>이력서 업데이트 · 2026.12</span></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="window" id="window-skills" data-app="skills" aria-label="Skills">
+          <div class="titlebar"><div class="traffic-lights"><button class="close" aria-label="닫기">×</button><button class="minimize" aria-label="최소화">−</button><button class="maximize" aria-label="최대화">↗</button></div><div class="title">⌘ &nbsp;Skills — Terminal</div><span class="window-spacer"></span></div>
+          <div class="window-body scroll-body"><section class="panel">
+            <div class="panel-header"><div class="panel-breadcrumb">~/resume/skills.sh</div><div class="panel-title">Skills</div></div>
+            <div class="terminal"><div class="terminal-title"><i></i><i></i><i></i><span>eunjae@resume — zsh</span></div><div class="terminal-body"><p><b>eunjae@resume</b> <em>~/skills</em> $ cat stack.json | jq '.'</p><div class="code-line">{</div><div class="code-line indent"><span>"backend"</span>: ["Java", "Spring Boot", "REST API"],</div><div class="code-line indent"><span>"database"</span>: ["PostgreSQL", "SQLite", "SQL"],</div><div class="code-line indent"><span>"frontend"</span>: ["TypeScript", "React Native", "Next.js"],</div><div class="code-line indent"><span>"ai & tools"</span>: ["Python", "FastAPI", "Ollama", "Git"]</div><div class="code-line">}</div><p class="terminal-end">eunjae@resume $ <i>_</i></p></div></div>
+            <div class="skill-grid"><article class="skill-card"><h3><span class="skill-icon blue">▣</span>Backend / Server</h3><div class="chips"><i>Java</i><i>Spring Boot</i><i>REST API</i><i>FastAPI</i></div><p>업무 규칙과 API를 구현하고 앱·관리자 화면과 연결합니다.</p></article><article class="skill-card"><h3><span class="skill-icon orange">▤</span>Database</h3><div class="chips"><i>PostgreSQL</i><i>SQLite</i><i>pgvector</i><i>SQL</i></div><p>검색 근거와 재고 변화를 저장하고 일관성을 확인합니다.</p></article><article class="skill-card"><h3><span class="skill-icon green">⌘</span>App / Web</h3><div class="chips"><i>TypeScript</i><i>React Native</i><i>Next.js</i><i>Git</i></div><p>모바일 앱과 운영 웹의 사용자 흐름을 API에 연결합니다.</p></article><article class="skill-card"><h3><span class="skill-icon purple">✦</span>AI Application</h3><div class="chips"><i>Python</i><i>Ollama</i><i>RAG</i><i>Embedding</i></div><p>승인된 문서 검색, 출처 연결, 답변 검증을 구현했습니다.</p></article></div>
+          </section></div>
+        </section>
+
+        <section class="window" id="window-education" data-app="education" aria-label="Education">
+          <div class="titlebar"><div class="traffic-lights"><button class="close" aria-label="닫기">×</button><button class="minimize" aria-label="최소화">−</button><button class="maximize" aria-label="최대화">↗</button></div><div class="title">▦ &nbsp;Education — Notes</div><span class="window-spacer"></span></div>
+          <div class="window-body"><section class="panel"><div class="panel-header"><div class="panel-breadcrumb">~/resume/education.md</div><div class="panel-title">Education</div></div>
+            <article class="timeline-item"><div class="timeline-date">2021.03 — 2027.02</div><div><h3>경민대학교 <small>4년제 · 졸업 예정</small></h3><p>컴퓨터소프트웨어학과</p><p class="detail">학점 3.1 / 4.5</p><div class="project-callout"><b>팀 졸업작품 · CheckInClub</b><p>Expo·React Native 사용자 앱, Spring Boot·PostgreSQL 백엔드, Next.js 관리자 웹으로 구성된 AI 기반 목표 실행·체크인 서비스입니다.</p></div></div></article>
+            <article class="timeline-item"><div class="timeline-date">2018.03 — 2021.02</div><div><h3>선정고등학교</h3><p>문과계열 · 졸업</p></div></article>
+          </section></div>
+        </section>
+
+        <section class="window" id="window-experience" data-app="experience" aria-label="Project experience">
+          <div class="titlebar"><div class="traffic-lights"><button class="close" aria-label="닫기">×</button><button class="minimize" aria-label="최소화">−</button><button class="maximize" aria-label="최대화">↗</button></div><div class="title">▤ &nbsp;Experience — Timeline</div><span class="window-spacer"></span></div>
+          <div class="window-body scroll-body"><section class="panel"><div class="panel-header"><div class="panel-breadcrumb">~/resume/experience.log</div><div class="panel-title">Project Experience</div></div>
+            <article class="experience-entry"><div class="experience-top"><h3>CheckInClub <span>팀 프로젝트</span></h3><time>2026.03 — 2026.12</time></div><p class="experience-stack">Java 21 · Spring Boot · PostgreSQL · Next.js · Expo</p><ul><li>회원·크루·체크인·신고 API를 관리자 화면에 연결하고 통계·크루 피드 API를 개선했습니다.</li><li>토큰·인증 오류, AI 코스 생성 시간 초과, 체크인 할 일 ID 누락 문제를 수정했습니다.</li><li>Android 에뮬레이터에서 코스 선택부터 체크인 완료까지 확인했습니다.</li></ul></article>
+            <article class="experience-entry"><div class="experience-top"><h3>문서담 <span>1인 개발</span></h3><time>2026.06 — 2026.12</time></div><p class="experience-stack">Python · FastAPI · React · TypeScript · SQLite · PostgreSQL/pgvector · Ollama</p><ul><li>문서 추출·분할·임베딩·승인 문서 검색·출처 검증 흐름을 구현했습니다.</li><li>검색 청크 ID로 답변 출처를 연결하고, 수치·충돌·근거 부족을 검증해 답변을 보류합니다.</li><li>로컬 합성 질의 36개에서 핵심 사실·출처 24/24, 보류 12/12를 확인했습니다.</li></ul></article>
+            <article class="experience-entry"><div class="experience-top"><h3>ScanCook <span>2인 팀</span></h3><time>2025.03 — 2025.12</time></div><p class="experience-stack">React Native · TypeScript · Spring Boot · H2</p><ul><li>조리일·소비기한 순으로 재고를 배정하고 구매량과 실제 사용량을 반영해 계산합니다.</li><li>저장 전 재검증, 상태 지문, 멱등 키와 트랜잭션으로 재고 중복 변경을 방지했습니다.</li><li>백엔드 테스트 20건과 Android 빌드로 확인했습니다.</li></ul></article>
+          </section></div>
+        </section>
+
+        <section class="window" id="window-projects" data-app="projects" aria-label="Projects">
+          <div class="titlebar"><div class="traffic-lights"><button class="close" aria-label="닫기">×</button><button class="minimize" aria-label="최소화">−</button><button class="maximize" aria-label="최대화">↗</button></div><div class="title">▧ &nbsp;Projects — Finder</div><span class="window-spacer"></span></div>
+          <div class="window-body scroll-body"><section class="panel"><div class="panel-header"><div class="panel-breadcrumb">~/resume/projects/</div><div class="panel-title">Selected Projects</div></div>
+            <article class="project-row"><div class="project-copy"><div class="project-label">01 · SOLO PROJECT</div><h3>문서담</h3><p class="project-subtitle">승인된 문서의 근거로 답하는 로컬 AI 웹 앱</p><p>PDF·DOCX·TXT를 추출해 검색하고, 답변의 출처를 원문 청크에 연결합니다. 규정 개정 전후의 답변과 영향을 받는 업무 가이드를 비교합니다.</p><div class="chips"><i>Python</i><i>FastAPI</i><i>React</i><i>pgvector</i><i>Ollama</i></div><a class="project-link" href="https://github.com/fevvbbwg/munsodam" target="_blank" rel="noreferrer">GitHub에서 보기 ↗</a></div><a class="project-shot docs-shot" href="https://github.com/fevvbbwg/munsodam" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/fevvbbwg/munsodam/main/docs/media/portfolio-cover.svg" alt="문서담 프로젝트 표지" /></a></article>
+            <article class="project-row"><div class="project-copy"><div class="project-label">02 · TEAM PROJECT</div><h3>CheckInClub</h3><p class="project-subtitle">목표를 오늘의 행동으로 바꾸는 AI 코칭 서비스</p><p>관리자 웹과 API 연동, 통계·크루 피드 API를 개선했습니다. 앱의 코스 생성 시간 초과와 체크인 할 일 ID 누락 문제를 수정했습니다.</p><div class="chips"><i>Expo</i><i>React Native</i><i>Java 21</i><i>Spring Boot</i><i>Next.js</i></div><a class="project-link" href="https://github.com/fevvbbwg/checkinclub-portfolio" target="_blank" rel="noreferrer">GitHub에서 보기 ↗</a></div><a class="project-shot phone-shot" href="https://github.com/fevvbbwg/checkinclub-portfolio" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/fevvbbwg/checkinclub-portfolio/main/screenshots/app-home.png" alt="CheckInClub 앱 홈 화면" /></a></article>
+            <article class="project-row"><div class="project-copy"><div class="project-label">03 · 2-PERSON TEAM</div><h3>ScanCook</h3><p class="project-subtitle">요리 순서에 따라 재고와 장보기를 계산하는 앱</p><p>소비기한과 조리 순서를 반영해 재료를 배정하고, 재고 계산·저장 로직을 구현했습니다.</p><div class="chips"><i>React Native</i><i>TypeScript</i><i>Spring Boot</i><i>H2</i></div><a class="project-link" href="https://github.com/fevvbbwg/ScanCook" target="_blank" rel="noreferrer">GitHub에서 보기 ↗</a></div><a class="project-shot cook-shot" href="https://github.com/fevvbbwg/ScanCook" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/fevvbbwg/ScanCook/main/screenshots/compare-live.png" alt="ScanCook 요리 순서 비교 화면" /></a></article>
+          </section></div>
+        </section>
+
+        <section class="window" id="window-awards" data-app="awards" aria-label="Awards">
+          <div class="titlebar"><div class="traffic-lights"><button class="close" aria-label="닫기">×</button><button class="minimize" aria-label="최소화">−</button><button class="maximize" aria-label="최대화">↗</button></div><div class="title">✦ &nbsp;Awards — Archive</div><span class="window-spacer"></span></div>
+          <div class="window-body"><section class="panel"><div class="panel-header"><div class="panel-breadcrumb">~/resume/awards.md</div><div class="panel-title">Awards</div></div><article class="award-card"><div class="award-icon">✦</div><div><div class="project-label">2025.12 · CAPSTONE DESIGN</div><h3>2025학년도 경민대학교 캡스톤디자인 경진대회</h3><p>경민대학교</p></div></article></section></div>
+        </section>
+
+        <section class="window" id="window-intro" data-app="intro" aria-label="Self Introduction">
+          <div class="titlebar"><div class="traffic-lights"><button class="close" aria-label="닫기">×</button><button class="minimize" aria-label="최소화">−</button><button class="maximize" aria-label="최대화">↗</button></div><div class="title">✎ &nbsp;Introduction — TextEdit</div><span class="window-spacer"></span></div>
+          <div class="window-body scroll-body"><section class="panel"><div class="panel-header"><div class="panel-breadcrumb">~/resume/introduce.txt</div><div class="panel-title">Self Introduction</div></div>
+            <article class="intro-block"><h3><span>01</span> 지원동기</h3><p>문서담을 혼자 만들며 PDF·DOCX·TXT 추출, 문서 분할·임베딩, 승인 문서 검색과 답변 출처 검증을 구현했습니다. 출처는 모델이 말한 파일명이 아니라 검색된 청크 ID를 원문과 연결해 표시했습니다. 수치·조건·문서 간 충돌을 확인하고 근거가 부족하면 답변을 보류하도록 했습니다. 로컬 합성 질의 36개에서 핵심 사실·출처 24개와 보류 12개를 확인했습니다. 이 경험을 살려 근거를 추적할 수 있는 API를 만드는 백엔드 개발자로 성장하고 싶습니다.</p></article>
+            <article class="intro-block"><h3><span>02</span> 팀워크 경험</h3><p>ScanCook 2인 팀에서 재고 계산·저장 연동을 맡았습니다. 두 끼니 계획에 구매·실사용량과 소비기한을 반영하고, 조리일·소비기한 순으로 재고를 가상 배정해 같은 재고의 중복 사용을 막았습니다. 저장 직전 최신 재고로 다시 계산하고 상태 지문·멱등 키·트랜잭션으로 오래된 계획과 재시도 요청의 중복 반영을 방지했습니다. 팀원과 API·앱 상태를 맞추고 H2 테스트 및 Android 빌드로 흐름을 확인했습니다.</p></article>
+            <article class="intro-block"><h3><span>03</span> 인간관계 갈등을 해결한 사례</h3><p>CheckInClub 팀 프로젝트에서 관리자 통계 화면을 개발할 때, 필요한 데이터의 범위를 두고 백엔드 담당 팀원과 의견이 달랐습니다. 저는 화면을 완성하려면 여러 통계 항목이 필요하다고 생각했지만, 팀원은 남은 일정 안에 모두 구현하기 어렵다고 했습니다. 처음에는 제 요구사항을 설명하는 데 집중했지만, 대화를 나누며 상대가 맡은 작업량과 일정도 이해하게 되었습니다. 이후 시연에 꼭 필요한 항목과 나중에 추가해도 되는 항목을 나누고, 화면에서 사용할 데이터 형태를 정리해 함께 우선순위를 정했습니다. 그 결과 기간별 통계 화면을 완성할 수 있었습니다. 이 경험을 통해 의견이 다를 때는 상대를 설득하기에 앞서 서로의 상황을 듣고, 함께 실행할 수 있는 해결책을 찾는 것이 중요하다는 것을 배웠습니다.</p></article>
+            <article class="intro-block"><h3><span>04</span> 단점 / 약점 / 극복 경험</h3><p>저의 약점은 새로운 기능을 만들 때 처음부터 완성도를 높이려다 작업 범위를 넓게 잡는 점입니다. CheckInClub 관리자 웹을 개발하면서 여러 화면을 동시에 작업하다 보니, 실제 서버 데이터와 연결해 확인하는 시점이 늦어졌습니다. 이후에는 우선순위를 정해 한 화면씩 완성하는 방식으로 바꿨습니다. 신고와 회원 요청처럼 중요한 기능부터 API 응답을 연결하고, 데이터가 없거나 오류가 발생했을 때의 화면까지 확인한 뒤 다음 기능으로 넘어갔습니다. 이 경험을 통해 빠르게 많은 기능을 만드는 것보다, 핵심 기능이 실제로 동작하는지 단계마다 확인하는 편이 더 효율적이라는 것을 배웠습니다. 지금은 작업을 시작하기 전에 우선순위와 확인할 기준을 먼저 정하려고 노력하고 있습니다.</p></article>
+          </section></div>
+        </section>
+      </main>
+
+      <nav class="dock" aria-label="Resume applications">
+        <button class="dock-app selected" data-open="about" aria-label="About.app" title="About.app"><span class="dock-icon person">♟</span></button>
+        <button class="dock-app" data-open="skills" aria-label="Skills.app" title="Skills.app"><span class="dock-icon terminal-icon">›_</span></button>
+        <button class="dock-app" data-open="education" aria-label="Education.app" title="Education.app"><span class="dock-icon calendar">▦</span></button>
+        <button class="dock-app" data-open="experience" aria-label="Experience.app" title="Experience.app"><span class="dock-icon folder">▰</span></button>
+        <button class="dock-app" data-open="projects" aria-label="Projects.app" title="Projects.app"><span class="dock-icon cube">⬡</span></button>
+        <button class="dock-app" data-open="awards" aria-label="Awards.app" title="Awards.app"><span class="dock-icon award">▤</span></button>
+        <button class="dock-app" data-open="intro" aria-label="Introduction.app" title="Introduction.app"><span class="dock-icon intro-icon">✎</span></button>
+        <a class="dock-app external" href="https://github.com/fevvbbwg" target="_blank" rel="noreferrer" aria-label="GitHub"><span class="dock-icon github-icon">◉</span></a>
+        <span class="dock-divider"></span><button class="dock-app trash" data-close-all aria-label="Close all windows" title="Close windows"><span class="dock-icon trash-icon">▤</span></button>
+      </nav>
+    </div>
+    <script src="./script.js" defer></script>
+  </body>
+</html>
