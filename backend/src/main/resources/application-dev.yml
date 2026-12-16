@@ -21,7 +21,7 @@ spring:
   data:
     redis:
       host: ${REDIS_HOST}
-      port: ${REDIS_PORT}
+      port: ${REDIS_PORT:6379}
 
   jackson:
     time-zone: Asia/Seoul
@@ -44,5 +44,4 @@ logging:
     com.youngseo: debug
 
 unsplash:
-  access-key: ${UNSPLASH_ACCESS_KEY}
-
+  access-key: ${UNSPLASH_ACCESS_KEY:}

@@ -1,8 +1,62 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
 node_modules/
+
+# Expo
 .expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
 .env
 .env.*
-google-services.json
-android/
-ios/
 !.env.example
+# local env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+app-example
+
+# generated native folders
+/ios
+/android
+
+# store listing screenshots (generated)
+store-screenshots/
+
+# 폰트 원본 배포판 (181MB) — 필요한 웨이트만 assets/font/mona 에 둡니다
+assets/font/MonaFont-ttf/
+
+# 디자인 시안 캔버스 (아트보드 소스) — 저장소에는 스펙 문서만 둡니다
+docs/design/artboards/
+docs/design/fonts/
+
+# 발표 자료 (브리핑·중간발표 덱) — 로컬에만 둡니다
+docs/*.pptx
+docs/*.pdf
+# editor temporary files
+*.swp

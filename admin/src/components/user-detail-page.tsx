@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowUpRight, Flag, Footprints, Goal, Users } from "lucide-r
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { PageHeader } from "@/components/admin-shell";
-import { getAdminRecords, watchAdminRecordEvents, getAdminUserCheckins, getAdminUserCrews, getAdminUserDetail, getAdminUserGoalHistory, type AdminCheckIn, type AdminCrewMembership, type AdminRecord, type AdminUser } from "@/services/adminApi";
+import { getAdminRecords, getAdminUserCheckins, getAdminUserCrews, getAdminUserDetail, getAdminUserGoalHistory, type AdminCheckIn, type AdminCrewMembership, type AdminRecord, type AdminUser } from "@/services/adminApi";
 
 function displayDate(value: string | null) {
   if (!value) return "시간 정보 없음";
@@ -30,46 +30,31 @@ export default function UserDetailPage({ userId }: { userId: number }) {
     const controller = new AbortController();
     let active = true;
     const signal = controller.signal;
-    let sequence = 0;
-    const load = () => {
-      const currentSequence = ++sequence;
-      Promise.allSettled([
-        getAdminUserDetail(userId, signal),
-        getAdminUserCheckins(userId, 0, 20, signal),
-        getAdminUserCrews(userId, signal),
-        getAdminUserGoalHistory(userId, signal),
-        getAdminRecords("USER_DATA_REQUEST", "", signal),
-        getAdminRecords("REPORT", "", signal),
-        getAdminRecords("ADMIN_AUDIT", "", signal),
-        getAdminRecords("USER_ACTIVITY", "", signal),
-      ]).then(([userResult, checkinsResult, crewsResult, goalsResult, requestsResult, reportsResult, auditsResult, activitiesResult]) => {
-        if (!active || currentSequence !== sequence) return;
-        if (userResult.status === "fulfilled") setUser(userResult.value);
-        else setError(userResult.reason instanceof Error ? userResult.reason.message : "회원 정보를 불러오지 못했습니다.");
-        const partialErrors: string[] = [];
-        if (crewsResult.status === "rejected") partialErrors.push("크루");
-        if (checkinsResult.status === "rejected") partialErrors.push("체크인");
-        if (goalsResult.status === "rejected") partialErrors.push("목표");
-        if (requestsResult.status === "rejected") partialErrors.push("회원 요청");
-        if (reportsResult.status === "rejected") partialErrors.push("신고");
-        if (auditsResult.status === "rejected") partialErrors.push("조치 이력");
-        if (activitiesResult.status === "rejected") partialErrors.push("활동");
-        if (userResult.status === "fulfilled") setError(partialErrors.length ? `${partialErrors.join(", ")} 조회에 실패했습니다. 표시된 정보는 최신이 아닐 수 있습니다.` : "");
-        if (checkinsResult.status === "fulfilled") setCheckins(checkinsResult.value.content);
-        if (crewsResult.status === "fulfilled") setCrews(crewsResult.value);
-        if (goalsResult.status === "fulfilled") setGoals(goalsResult.value.histories ?? []);
-        const requestItems = requestsResult.status === "fulfilled" ? requestsResult.value.filter((item) => item.relatedId === userId) : [];
-        const reportItems = reportsResult.status === "fulfilled" ? reportsResult.value.filter((item) => item.title.includes(`USER #${userId}`)) : [];
-        const auditItems = auditsResult.status === "fulfilled" ? auditsResult.value.filter((item) => (item.title.includes("USER") && item.title.includes(`#${userId}`))) : [];
-        const activityItems = activitiesResult.status === "fulfilled" ? activitiesResult.value.filter((item) => item.actorName === (userResult.status === "fulfilled" ? userResult.value.username : null)) : [];
-        setRequests(requestItems);
-        setReports(reportItems);
-        setAudits(auditItems);
-        setActivities(activityItems);
-      }).finally(() => { if (active) setLoading(false); });
-    };
-    load();
-    void watchAdminRecordEvents("ALL", load, controller.signal);
+    Promise.allSettled([
+      getAdminUserDetail(userId, signal),
+      getAdminUserCheckins(userId, 0, 20, signal),
+      getAdminUserCrews(userId, signal),
+      getAdminUserGoalHistory(userId, signal),
+      getAdminRecords("USER_DATA_REQUEST", "", signal),
+      getAdminRecords("REPORT", "", signal),
+      getAdminRecords("ADMIN_AUDIT", "", signal),
+      getAdminRecords("USER_ACTIVITY", "", signal),
+    ]).then(([userResult, checkinsResult, crewsResult, goalsResult, requestsResult, reportsResult, auditsResult, activitiesResult]) => {
+      if (!active) return;
+      if (userResult.status === "fulfilled") setUser(userResult.value);
+      else setError(userResult.reason instanceof Error ? userResult.reason.message : "회원 정보를 불러오지 못했습니다.");
+      if (checkinsResult.status === "fulfilled") setCheckins(checkinsResult.value.content);
+      if (crewsResult.status === "fulfilled") setCrews(crewsResult.value);
+      if (goalsResult.status === "fulfilled") setGoals(goalsResult.value.histories ?? []);
+      const requestItems = requestsResult.status === "fulfilled" ? requestsResult.value.filter((item) => item.relatedId === userId) : [];
+      const reportItems = reportsResult.status === "fulfilled" ? reportsResult.value.filter((item) => item.title.includes(`USER #${userId}`)) : [];
+      const auditItems = auditsResult.status === "fulfilled" ? auditsResult.value.filter((item) => item.relatedId === userId || item.title.includes(`USER #${userId}`)) : [];
+      const activityItems = activitiesResult.status === "fulfilled" ? activitiesResult.value.filter((item) => item.relatedId === userId) : [];
+      setRequests(requestItems);
+      setReports(reportItems);
+      setAudits(auditItems);
+      setActivities(activityItems);
+    }).finally(() => { if (active) setLoading(false); });
     return () => { active = false; controller.abort(); };
   }, [userId]);
 

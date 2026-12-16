@@ -190,10 +190,7 @@ export default function AdminDashboardPage({ preview = false }: { preview?: bool
 
   const actionable = [...reports, ...requests, ...feedback]
     .filter((record) => !["RESOLVED", "COMPLETED", "FULFILLED", "CLOSED", "ARCHIVED", "DONE"].includes(record.status.toUpperCase()))
-    .sort((a, b) => {
-      const urgency = (item: AdminRecord) => (item.recordType === "REPORT" && item.createdAt && currentTime - new Date(item.createdAt).getTime() > 24 * 60 * 60 * 1000 ? 2 : 0) + (item.priority === "HIGH" ? 1 : 0);
-      return urgency(b) - urgency(a) || new Date(a.createdAt ?? 0).getTime() - new Date(b.createdAt ?? 0).getTime();
-    });
+    .sort((a, b) => new Date(a.createdAt ?? 0).getTime() - new Date(b.createdAt ?? 0).getTime());
   const overdueReportCount = actionable.filter((record) => record.recordType === "REPORT" && record.createdAt && currentTime - new Date(record.createdAt).getTime() > 24 * 60 * 60 * 1000).length;
   const systemWarnings = [
     ...(system?.cpuUsage != null && system.cpuUsage > 80 ? [`CPU 사용률 ${system.cpuUsage}%`] : []),
@@ -231,7 +228,7 @@ export default function AdminDashboardPage({ preview = false }: { preview?: bool
 
       <section aria-label="관리자 확인 알림" aria-live="polite" className="overflow-hidden rounded-2xl border border-rose-200 bg-white shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4 sm:px-6">
-          <div className="flex items-center gap-3"><span className="rounded-xl bg-rose-50 p-2.5 text-rose-600"><BellRing size={19}/></span><div><h2 className="text-base font-bold text-slate-900">관리자 확인 알림</h2><p className="mt-1 text-xs text-slate-500">24시간 초과 신고와 높은 우선순위부터 표시합니다.</p></div></div>
+          <div className="flex items-center gap-3"><span className="rounded-xl bg-rose-50 p-2.5 text-rose-600"><BellRing size={19}/></span><div><h2 className="text-base font-bold text-slate-900">관리자 확인 알림</h2><p className="mt-1 text-xs text-slate-500">신고·회원 요청·앱 의견을 오래된 순서로 표시합니다.</p></div></div>
           <div className="flex items-center gap-3"><span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700"><span className="size-1.5 rounded-full bg-emerald-500"/>자동 갱신</span><Link href="/inbox" className="inline-flex items-center gap-1 text-xs font-bold text-rose-600">처리함 열기 <ArrowRight size={14} /></Link></div>
         </div>
         <div className="grid gap-3 border-b border-slate-100 px-5 py-4 sm:grid-cols-2 xl:grid-cols-4 sm:px-6">
@@ -242,12 +239,9 @@ export default function AdminDashboardPage({ preview = false }: { preview?: bool
         </div>
         {failedRecordLabels.length > 0 && <p role="alert" className="px-6 py-5 text-sm text-rose-600">{failedRecordLabels.join("·")} 조회에 실패했습니다. 해당 건수는 확인할 수 없으며, 조회에 성공한 항목만 표시합니다.</p>}
         {actionable.length ? <div className="divide-y divide-slate-100">
-          {actionable.slice(0, 5).map((item) => <Link key={`${item.recordType}-${item.id}`} href="/inbox" className="flex flex-wrap items-center gap-3 px-5 py-3 hover:bg-slate-50 sm:px-6">
+          {actionable.slice(0, 5).map((item) => <Link key={`${item.recordType}-${item.id}`} href="/inbox" className="flex items-center gap-3 px-5 py-3 hover:bg-slate-50 sm:px-6">
             <span className={`rounded-full px-2 py-1 text-[10px] font-bold ${item.recordType === "REPORT" ? "bg-rose-100 text-rose-700" : item.recordType === "USER_FEEDBACK" ? "bg-blue-100 text-blue-700" : "bg-amber-100 text-amber-800"}`}>{item.recordType === "REPORT" ? "신고" : item.recordType === "USER_FEEDBACK" ? "앱 의견" : "회원 요청"}</span>
             <span className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-800">{item.title}</span>
-            {item.relatedId && <span className="text-xs text-slate-500">대상 #{item.relatedId}</span>}
-            <span className="text-xs text-slate-500">담당 {item.assignee || "미지정"}</span>
-            {item.recordType === "REPORT" && item.createdAt && currentTime - new Date(item.createdAt).getTime() > 24 * 60 * 60 * 1000 && <span className="rounded bg-rose-100 px-1.5 py-0.5 text-xs font-semibold text-rose-700">24시간 초과</span>}
             <span className="hidden text-xs text-slate-500 sm:block">{item.status === "IN_PROGRESS" ? "확인 중" : "접수"}</span>
             <span className="shrink-0 text-xs text-slate-400">{shortDate(item.createdAt)}</span>
           </Link>)}

@@ -5,8 +5,8 @@ spring:
     import: optional:file:./application-local-secrets.yml
 
   datasource:
-    url: ${DB_URL}
-    username: ${DB_USERNAME}
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/check_in_club}
+    username: ${DB_USERNAME:postgres}
     driver-class-name: org.postgresql.Driver
 
   jpa:
@@ -41,7 +41,7 @@ file:
 
 # MinIO 설정
 minio:
-  endpoint: ${MINIO_ENDPOINT}
+  endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
   bucket: checkin-club
 
 # CORS 설정
@@ -59,12 +59,12 @@ logging:
 # 외부 API 설정
 gemini:
   api:
-    key: ${GEMINI_API_KEY}
+    key: ${GEMINI_API_KEY:}
     url: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent
 
 groq:
   api:
-    key: ${GROQ_API_KEY}
+    key: ${GROQ_API_KEY:}
     url: https://api.groq.com/openai/v1/chat/completions
     model: llama-3.3-70b-versatile
 
@@ -72,4 +72,3 @@ ollama:
   api:
     url: http://localhost:11434/api/chat
   model: llama3
-

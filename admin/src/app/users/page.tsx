@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { PageHeader } from "@/components/admin-shell";
-import { deleteAdminUser, getAdminUsers, updateAdminUserStatus, updateAdminTestAccount, watchAdminRecordEvents, type AdminUser } from "@/services/adminApi";
+import { deleteAdminUser, getAdminUsers, updateAdminUserStatus, watchAdminRecordEvents, type AdminUser } from "@/services/adminApi";
 import { Search, Shield, Trash2, X, Ban, RotateCcw } from "lucide-react";
 
 export default function UsersPage() {
@@ -15,9 +15,6 @@ export default function UsersPage() {
   const [error, setError] = useState("");
   const [deleting, setDeleting] = useState(false);
   const [updatingStatus, setUpdatingStatus] = useState(false);
-  const [updatingTestFlag, setUpdatingTestFlag] = useState(false);
-  const [showTestAccountReason, setShowTestAccountReason] = useState(false);
-  const [testAccountReason, setTestAccountReason] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -80,24 +77,6 @@ export default function UsersPage() {
     }
   }
 
-  async function handleTestAccount(user: AdminUser, reason: string) {
-    const next = !user.testAccount;
-    if (!reason.trim()) return;
-    setUpdatingTestFlag(true);
-    setError("");
-    try {
-      const updated = await updateAdminTestAccount(user.id, next, reason.trim());
-      setUsers((current) => current.map((item) => item.id === updated.id ? updated : item));
-      setSelectedUser(updated);
-      setShowTestAccountReason(false);
-      setTestAccountReason("");
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "통계 계정 구분을 저장하지 못했습니다.");
-    } finally {
-      setUpdatingTestFlag(false);
-    }
-  }
-
   return (
     <div>
       <PageHeader eyebrow="USER MANAGEMENT" title="회원 관리" description="백엔드 회원 목록을 조회합니다." />
@@ -139,7 +118,6 @@ export default function UsersPage() {
                 <td className="p-4">
                   <p className="font-bold text-slate-900">{user.nickname}</p>
                   <p className="mt-0.5 text-[10px] text-slate-400">{user.username} · #{user.id}</p>
-                  {user.testAccount && <span className="mt-1 inline-flex rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700">통계 제외</span>}
                 </td>
                 <td className="p-4">{user.email || "—"}</td>
                 <td className="p-4">
@@ -183,14 +161,6 @@ export default function UsersPage() {
             </div>
             <div className="grid gap-2">
               <Link href={`/users/${selectedUser.id}`} className="flex items-center justify-center rounded-xl border border-slate-200 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50">활동·요청 기록 보기</Link>
-              {selectedUser.role !== "ROLE_ADMIN" && selectedUser.role !== "ROLE_ADMIN_READ_ONLY" && (showTestAccountReason ? <div className="rounded-xl border border-amber-200 bg-amber-50 p-3">
-                <label htmlFor="test-account-reason" className="text-xs font-bold text-amber-900">{selectedUser.testAccount ? "집계에 다시 포함하는 이유" : "통계에서 제외하는 이유"}</label>
-                <textarea id="test-account-reason" maxLength={300} value={testAccountReason} onChange={(event) => setTestAccountReason(event.target.value)} placeholder="예: 개발용 샘플 계정" className="mt-2 min-h-20 w-full rounded-lg border border-amber-200 bg-white p-2 text-sm outline-none focus:ring-2 focus:ring-amber-300" />
-                <div className="mt-2 flex gap-2">
-                  <button disabled={updatingTestFlag || !testAccountReason.trim()} onClick={() => void handleTestAccount(selectedUser, testAccountReason)} className="flex-1 rounded-lg bg-amber-700 py-2 text-xs font-bold text-white disabled:opacity-50">{updatingTestFlag ? "저장 중..." : "사유 저장"}</button>
-                  <button disabled={updatingTestFlag} onClick={() => { setShowTestAccountReason(false); setTestAccountReason(""); }} className="rounded-lg border border-amber-300 px-3 py-2 text-xs font-bold text-amber-900">취소</button>
-                </div>
-              </div> : <button disabled={updatingTestFlag} onClick={() => setShowTestAccountReason(true)} className="rounded-xl border border-amber-200 py-3 text-sm font-bold text-amber-800 disabled:opacity-60">{selectedUser.testAccount ? "테스트 계정 집계에 포함" : "테스트 계정으로 표시해 통계에서 제외"}</button>)}
               {selectedUser.role !== "ROLE_ADMIN" && <button disabled={updatingStatus} onClick={() => void handleStatus(selectedUser, selectedUser.status === "SUSPENDED" ? "ACTIVE" : "SUSPENDED")} className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 py-3 text-sm font-bold text-slate-700 disabled:opacity-60">
                 {selectedUser.status === "SUSPENDED" ? <RotateCcw size={16} /> : <Ban size={16} />}{selectedUser.status === "SUSPENDED" ? "회원 복구" : "회원 정지"}
               </button>}

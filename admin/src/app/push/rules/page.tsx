@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, Save } from "lucide-react";
 import Link from "next/link";
 import { PageHeader } from "@/components/admin-shell";
-import { createAdminRecord, getAdminPushReadiness, getAdminRecords, updateAdminRecord, watchAdminRecordEvents, type AdminPushReadiness, type AdminRecord } from "@/services/adminApi";
+import { createAdminRecord, getAdminPushReadiness, getAdminRecords, updateAdminRecord, type AdminPushReadiness, type AdminRecord } from "@/services/adminApi";
 
 const RULE_METADATA = '{"rule":"CREW_CHECKIN"}';
 const DEFAULT_TITLE = "크루원이 체크인했어요";
@@ -20,23 +20,16 @@ export default function PushRulesPage() {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-  const dirty = useRef(false);
 
   useEffect(() => {
     const controller = new AbortController();
-    const load = () => Promise.allSettled([getAdminRecords("PUSH_RULE", "", controller.signal), getAdminPushReadiness(controller.signal)])
-      .then(([recordsResult, statusResult]) => {
+    Promise.all([getAdminRecords("PUSH_RULE", "", controller.signal), getAdminPushReadiness(controller.signal)])
+      .then(([records, status]) => {
         if (controller.signal.aborted) return;
-        if (statusResult.status === "fulfilled") setReadiness(statusResult.value);
-        if (recordsResult.status === "rejected") throw recordsResult.reason;
-        if (dirty.current) return;
-        const savedRule = recordsResult.value.filter((item) => {
-          try { return item.status !== "ARCHIVED" && JSON.parse(item.metadata ?? "{}").rule === "CREW_CHECKIN"; }
-          catch { return false; }
-        })
+        const savedRule = records.filter((item) => item.metadata?.includes('"rule":"CREW_CHECKIN"'))
           .sort((a, b) => new Date(b.updatedAt ?? b.createdAt ?? 0).getTime() - new Date(a.updatedAt ?? a.createdAt ?? 0).getTime())[0] ?? null;
         setRule(savedRule);
-        setError(statusResult.status === "rejected" ? "자동 안내 규칙은 조회했지만 OS 푸시 상태를 확인하지 못했습니다." : "");
+        setReadiness(status);
         if (savedRule) {
           setTitle(savedRule.title);
           setBody(savedRule.content ?? "");
@@ -45,8 +38,6 @@ export default function PushRulesPage() {
       })
       .catch((cause) => { if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : "자동 안내 설정을 불러오지 못했습니다."); })
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });
-    void load();
-    void watchAdminRecordEvents("ALL", () => { void load(); }, controller.signal);
     return () => controller.abort();
   }, []);
 
@@ -57,7 +48,6 @@ export default function PushRulesPage() {
       const values = { title: title.trim(), content: body.trim(), status: enabled ? "ENABLED" : "DISABLED", priority: "NORMAL", metadata: RULE_METADATA };
       const saved = rule ? await updateAdminRecord(rule.id, values) : await createAdminRecord({ type: "PUSH_RULE", ...values });
       setRule(saved);
-      dirty.current = false;
       setMessage("체크인 자동 안내 규칙을 저장했습니다.");
     } catch (cause) { setError(cause instanceof Error ? cause.message : "규칙을 저장하지 못했습니다."); }
     finally { setSaving(false); }
@@ -73,9 +63,9 @@ export default function PushRulesPage() {
       <p className="mt-1 text-xs text-slate-700">{readiness?.message ?? "푸시 상태를 확인하는 중..."} 자동 안내 규칙은 저장되며, OS 푸시는 서버 준비 상태가 완료된 뒤에만 발송됩니다.</p>
     </section>
     <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="flex items-center justify-between gap-4"><div><h2 className="text-sm font-bold text-slate-900">크루 체크인 안내</h2><p className="mt-1 text-xs text-slate-500">체크인한 본인을 제외한 해당 크루원에게 안내합니다.</p></div><label className="flex items-center gap-2 text-xs font-semibold text-slate-700"><input type="checkbox" checked={enabled} onChange={(event) => (dirty.current = true, setEnabled(event.target.checked))} disabled={loading} />사용</label></div>
-      <label className="block text-xs font-semibold text-slate-600">푸시 제목<input value={title} maxLength={100} onChange={(event) => (dirty.current = true, setTitle(event.target.value))} className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm" /></label>
-      <label className="block text-xs font-semibold text-slate-600">푸시 내용<textarea value={body} maxLength={500} rows={3} onChange={(event) => (dirty.current = true, setBody(event.target.value))} className="mt-1 w-full resize-y rounded-xl border border-slate-200 px-3 py-2.5 text-sm" /></label>
+      <div className="flex items-center justify-between gap-4"><div><h2 className="text-sm font-bold text-slate-900">크루 체크인 안내</h2><p className="mt-1 text-xs text-slate-500">체크인한 본인을 제외한 해당 크루원에게 안내합니다.</p></div><label className="flex items-center gap-2 text-xs font-semibold text-slate-700"><input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} disabled={loading} />사용</label></div>
+      <label className="block text-xs font-semibold text-slate-600">푸시 제목<input value={title} maxLength={100} onChange={(event) => setTitle(event.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm" /></label>
+      <label className="block text-xs font-semibold text-slate-600">푸시 내용<textarea value={body} maxLength={500} rows={3} onChange={(event) => setBody(event.target.value)} className="mt-1 w-full resize-y rounded-xl border border-slate-200 px-3 py-2.5 text-sm" /></label>
       <p className="text-[11px] text-slate-500">사용 가능한 값: <code>{"{nickname}"}</code> 체크인 회원 이름, <code>{"{crewName}"}</code> 크루 이름, <code>{"{actionTitle}"}</code> 체크인 안내</p>
       <div className="rounded-xl bg-slate-50 p-4"><p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">미리보기</p><p className="mt-2 text-sm font-bold text-slate-900">{title || DEFAULT_TITLE}</p><p className="mt-1 text-sm text-slate-600">{(body || DEFAULT_BODY).replaceAll("{nickname}", "민지").replaceAll("{crewName}", "아침 러닝").replaceAll("{actionTitle}", "오늘의 체크인")}</p></div>
       <div className="flex justify-end"><button type="button" onClick={() => void save()} disabled={saving || loading} className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"><Save size={15}/>{saving ? "저장 중..." : "규칙 저장"}</button></div>

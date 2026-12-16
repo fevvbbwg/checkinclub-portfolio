@@ -3,12 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { PageHeader } from "@/components/admin-shell";
-import { deleteAdminCrew, getAdminCrews, getAdminCrewOverview, watchAdminRecordEvents, type AdminCrew, type AdminCrewOverview } from "@/services/adminApi";
+import { deleteAdminCrew, getAdminCrews, watchAdminRecordEvents, type AdminCrew } from "@/services/adminApi";
 import { FolderKanban, Search, Trash2, Users, X } from "lucide-react";
 
 export default function CrewsPage() {
   const [crews, setCrews] = useState<AdminCrew[]>([]);
-  const [overview, setOverview] = useState<Record<number, AdminCrewOverview>>({});
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCrew, setSelectedCrew] = useState<AdminCrew | null>(null);
   const [totalCrews, setTotalCrews] = useState(0);
@@ -23,8 +22,8 @@ export default function CrewsPage() {
       controller?.abort();
       controller = new AbortController();
       const requestController = controller;
-      Promise.all([getAdminCrews(searchQuery, 0, 100, requestController.signal), getAdminCrewOverview(requestController.signal)])
-        .then(([page, activity]) => { if (active) { setCrews(page.content); setTotalCrews(page.totalElements); setOverview(Object.fromEntries(activity.map((item) => [item.crewId, item]))); setError(""); } })
+      getAdminCrews(searchQuery, 0, 100, requestController.signal)
+        .then((page) => { if (active) { setCrews(page.content); setTotalCrews(page.totalElements); setError(""); } })
         .catch((cause) => { if (active && !requestController.signal.aborted) setError(cause instanceof Error ? cause.message : "크루 목록을 불러오지 못했습니다."); })
         .finally(() => { if (active) setLoading(false); });
     };
@@ -53,7 +52,7 @@ export default function CrewsPage() {
 
   return (
     <div>
-      <PageHeader eyebrow="CREW MANAGEMENT" title="크루 관리" description="크루별 최근 7일 체크인과 처리할 신고를 확인합니다." />
+      <PageHeader eyebrow="CREW MANAGEMENT" title="크루 관리" description="백엔드 크루 목록을 조회하고 삭제합니다." />
       <div className="mb-4 flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5">
         <Search size={16} className="text-slate-400" />
         <input value={searchQuery} onChange={(event) => { setLoading(true); setError(""); setSearchQuery(event.target.value); }} placeholder="크루명 검색" className="w-full bg-transparent text-sm outline-none" />
@@ -86,11 +85,6 @@ export default function CrewsPage() {
               <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs">
                 <span className="text-slate-500">{crew.trackTheme || "주제 미설정"}</span>
                 <span className="flex items-center gap-1 font-semibold text-slate-700"><Users size={14} />{crew.currentMembersCount} / {crew.maxMembers}명</span>
-              </div>
-              <div className="mt-3 flex flex-wrap gap-2 text-xs">
-                <span className="rounded-lg bg-blue-50 px-2 py-1 text-blue-700">최근 7일 체크인 {overview[crew.crewId]?.recentCheckins ?? "—"}건</span>
-                <span className="rounded-lg bg-emerald-50 px-2 py-1 text-emerald-700">활동 회원 {overview[crew.crewId]?.activeMembers ?? "—"}명</span>
-                <span className={`rounded-lg px-2 py-1 ${overview[crew.crewId]?.openReports ? "bg-rose-50 text-rose-700" : "bg-slate-50 text-slate-600"}`}>미처리 신고 {overview[crew.crewId]?.openReports ?? "—"}건</span>
               </div>
             </button>
           ))}

@@ -250,9 +250,9 @@ export function AdminInboxPage() {
   const tabs: { id: Filter; label: string; count: number }[] = [
     { id: "ALL", label: "전체", count: records.length },
     { id: "OPEN", label: "처리 대기", count: pending.length },
-    { id: "REPORT", label: "신고", count: records.filter((record) => record.recordType === "REPORT").length },
-    { id: "USER_DATA_REQUEST", label: "회원 요청", count: records.filter((record) => record.recordType === "USER_DATA_REQUEST").length },
-    { id: "USER_FEEDBACK", label: "앱 의견", count: records.filter((record) => record.recordType === "USER_FEEDBACK").length },
+    { id: "REPORT", label: "신고", count: records.filter((record) => record.recordType === "REPORT" && !CLOSED.has(record.status.toUpperCase())).length },
+    { id: "USER_DATA_REQUEST", label: "회원 요청", count: records.filter((record) => record.recordType === "USER_DATA_REQUEST" && !CLOSED.has(record.status.toUpperCase())).length },
+    { id: "USER_FEEDBACK", label: "앱 의견", count: records.filter((record) => record.recordType === "USER_FEEDBACK" && !CLOSED.has(record.status.toUpperCase())).length },
     { id: "COMPLETED", label: "완료", count: records.filter((record) => CLOSED.has(record.status.toUpperCase())).length },
   ];
 

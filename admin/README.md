@@ -3,9 +3,9 @@
 <p align="center"><strong>활동을 확인하고, 문제를 처리하고, 서비스 상태를 살피는 운영 화면</strong></p>
 
 <p align="center">
-  <a href="../README.md">전체 프로젝트</a> ·
-  <a href="../app/README.md">사용자 앱</a> ·
-  <a href="../backend/README.md">백엔드</a> ·
+  <a href="https://github.com/fevvbbwg/checkinclub-portfolio">전체 프로젝트</a> ·
+  <a href="https://github.com/fevvbbwg/checkinclub-app">사용자 앱</a> ·
+  <a href="https://github.com/fevvbbwg/checkinclub-backend">백엔드</a> ·
   <strong>관리자 웹</strong>
 </p>
 
@@ -13,13 +13,13 @@
 
 **사용자 앱에서 일어난 일을 운영자가 확인하고 조치하는 관리자 웹**
 
-CheckInClub은 목표를 세우고 체크인하며 크루와 함께 달리는 서비스입니다. 이 폴더는 그 활동을 운영하는 관리자 웹의 공개용 코드 사본입니다. 신고와 회원 요청을 한곳에서 처리하고, 체크인·크루·통계를 원본 데이터와 연결해 보여줍니다.
+CheckInClub은 목표를 세우고 체크인하며 크루와 함께 달리는 서비스입니다. 이 저장소는 그 활동을 운영하는 관리자 화면입니다. 신고와 회원 요청을 한곳에서 처리하고, 체크인·크루·통계를 원본 데이터와 연결해 보여줍니다.
 
 ## 먼저 보는 화면
 
 | 운영 대시보드 | 신고·요청 통계 |
 | :---: | :---: |
-| <img src="../screenshots/admin-dashboard.jpg" alt="미처리 신고와 회원 요청이 보이는 운영 대시보드" width="550" /> | <img src="../screenshots/admin-report-stats.jpg" alt="기간별 신고 접수와 처리 추이를 보여주는 통계 화면" width="550" /> |
+| <img src="docs/portfolio/admin-dashboard.jpg" alt="미처리 신고와 회원 요청이 보이는 운영 대시보드" width="550" /> | <img src="docs/portfolio/admin-report-stats.jpg" alt="기간별 신고 접수와 처리 추이를 보여주는 통계 화면" width="550" /> |
 | 처리할 신고·회원 요청·앱 의견을 우선 확인 | 기간별 접수·처리 추이로 운영 상태 파악 |
 
 운영자는 첫 화면에서 처리할 일을 보고 관련 화면으로 이동합니다. 통계에서는 기간을 바꿔 신고 접수와 처리 현황을 비교합니다. 화면의 수치는 촬영 당시 개발용 데이터입니다.
@@ -28,7 +28,7 @@ CheckInClub은 목표를 세우고 체크인하며 크루와 함께 달리는 �
 
 사용자가 목표를 정하고 체크인한 뒤 피드에서 반응하거나 신고하면, 운영자는 변경된 기록을 확인하고 필요한 조치를 남깁니다.
 
-앱의 화면별 예시는 [사용자 앱 화면](../app/README.md#먼저-보는-화면)에서 볼 수 있습니다. 아래는 변경이 관리자 웹까지 전달되는 기술 흐름입니다.
+앱의 화면별 예시는 [사용자 앱 화면](https://github.com/fevvbbwg/checkinclub-app#먼저-보는-화면)에서 볼 수 있습니다. 아래는 변경이 관리자 웹까지 전달되는 기술 흐름입니다.
 
 ```mermaid
 flowchart LR
@@ -81,7 +81,7 @@ npm run dev
 
 ## 더 자세한 자료
 
-- [서버의 데이터 소유와 실시간 갱신 흐름](../README.md#03-기술이-사용자-경험으로-이어지는-방식)
-- [관리자 기능 정리](../README.md#04-사용자-활동을-운영하는-화면)
+- [서버의 데이터 소유와 실시간 갱신 흐름](docs/portfolio/architecture.md)
+- [관리자 기능 정리](docs/관리자페이지-기능정리.md)
 
 이 저장소는 로컬 시연 기준으로 정리했습니다. 화면 예시는 실제 운영 성과 수치가 아니며, 설계 문서의 제안 항목은 구현 완료 기능과 구분해 읽어주세요.

@@ -22,7 +22,8 @@
         "monochromeImage": "./assets/images/app-icon/android/adaptive-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.youngseojjang.CheckInClubFrontApp"
+      "package": "com.youngseojjang.CheckInClubFrontApp",
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
       "output": "single",
@@ -60,7 +61,11 @@
       "reactCompiler": true
     },
     "extra": {
-      "router": {}
-    }
+      "router": {},
+      "eas": {
+        "projectId": "9b396d7f-dfc3-47dd-8f3f-fc7d03bd341d"
+      }
+    },
+    "owner": "lej022s-team"
   }
 }

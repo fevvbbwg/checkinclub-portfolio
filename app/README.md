@@ -3,23 +3,23 @@
 <p align="center"><strong>목표를 오늘의 행동으로 바꾸는 모바일 앱</strong></p>
 
 <p align="center">
-  <a href="../README.md">전체 프로젝트</a> ·
+  <a href="https://github.com/fevvbbwg/checkinclub-portfolio">전체 프로젝트</a> ·
   <strong>사용자 앱</strong> ·
-  <a href="../backend/README.md">백엔드</a> ·
-  <a href="../admin/README.md">관리자 웹</a>
+  <a href="https://github.com/fevvbbwg/checkinclub-backend">백엔드</a> ·
+  <a href="https://github.com/fevvbbwg/checkinclub-admin">관리자 웹</a>
 </p>
 
 # CheckInClub · 사용자 앱
 
 **목표를 정하고, 매일의 작은 실행을 기록하며, 크루와 함께 이어가는 앱**
 
-CheckInClub은 목표를 세우는 순간부터 체크인과 회고까지 하나의 흐름으로 연결하려는 프로젝트입니다. 이 폴더는 Android 에뮬레이터에서 실행한 Expo 사용자 앱의 공개용 코드 사본입니다. 운영 데이터는 [백엔드](../backend/README.md)에 저장되고, 운영자는 [관리자 웹](../admin/README.md)에서 활동과 신고를 확인합니다.
+CheckInClub은 목표를 세우는 순간부터 체크인과 회고까지 하나의 흐름으로 연결하려는 프로젝트입니다. 이 저장소는 Android 에뮬레이터에서 실행한 Expo 사용자 앱입니다. 운영 데이터는 [백엔드](https://github.com/fevvbbwg/checkinclub-backend)에 저장되고, 운영자는 [관리자 웹](https://github.com/fevvbbwg/checkinclub-admin)에서 활동과 신고를 확인합니다.
 
 ## 먼저 보는 화면
 
 | 오늘의 홈 | 목표 입력 | 목표 관리 | 크루 |
 | :---: | :---: | :---: | :---: |
-| <img src="../screenshots/app-home.png" alt="CheckInClub 홈 화면" width="220" /> | <img src="../screenshots/app-goal.png" alt="목표 입력 화면" width="220" /> | <img src="../screenshots/app-goals.png" alt="저장된 목표 목록" width="220" /> | <img src="../screenshots/app-crew.png" alt="내 크루 화면" width="220" /> |
+| <img src="docs/portfolio/app-home.png" alt="CheckInClub 홈 화면" width="220" /> | <img src="docs/portfolio/app-goal.png" alt="목표 입력 화면" width="220" /> | <img src="docs/portfolio/app-goals.png" alt="저장된 목표 목록" width="220" /> | <img src="docs/portfolio/app-crew.png" alt="내 크루 화면" width="220" /> |
 | 오늘의 상태와 메뉴 | 목표 문장과 기간 설정 | 저장된 목표와 진행률 | 함께하는 활동 |
 
 Android 에뮬레이터에서 시연용 계정으로 촬영한 화면입니다. 수치와 크루는 개발용 데이터입니다.
@@ -73,7 +73,7 @@ flowchart LR
 
 ### AI는 어디에 들어가나
 
-앱은 목표와 사용자 맥락을 서버에 보내 실행 코스 **후보**를 받고, 최종 코스는 사용자가 선택합니다. 브리핑·재설계·대화 화면도 서버 결과를 받아 표시합니다. 모델 호출과 판단 규칙은 앱 화면에 넣지 않고 [백엔드](../backend/README.md)의 책임으로 두었습니다. [코스 후보 요청](src/services/ActionService.ts) · [코칭 API 연결](src/services/coachService.ts)
+앱은 목표와 사용자 맥락을 서버에 보내 실행 코스 **후보**를 받고, 최종 코스는 사용자가 선택합니다. 브리핑·재설계·대화 화면도 서버 결과를 받아 표시합니다. 모델 호출과 판단 규칙은 앱 화면에 넣지 않고 [백엔드](https://github.com/fevvbbwg/checkinclub-backend)의 책임으로 두었습니다. [코스 후보 요청](src/services/ActionService.ts) · [코칭 API 연결](src/services/coachService.ts)
 
 ## 앱과 운영 화면의 연결
 
@@ -97,4 +97,4 @@ npx expo start
 
 Android 에뮬레이터에서는 Expo Go로 열 수 있습니다. API 서버 주소는 로컬 환경 파일의 `EXPO_PUBLIC_API_URL`과 에뮬레이터용 `EXPO_PUBLIC_API_EMULATOR_URL`로 지정합니다. 에뮬레이터에서 호스트 PC에 접속할 때는 보통 `10.0.2.2`를 사용합니다. 서버와 PostgreSQL이 먼저 실행 중이어야 로그인과 데이터 조회가 됩니다.
 
-이 화면들은 시연용 계정과 테스트 데이터로 촬영했습니다. 이 공개용 코드 사본을 기준으로 목표 저장, 코스 후보 생성·선택, 체크인 완료와 서버 기록까지 확인했습니다. 촬영 범위와 남은 점검은 [전체 프로젝트](../README.md#05-확인한-범위와-남은-점검)에 적었습니다.
+이 화면들은 시연용 계정과 테스트 데이터로 촬영했습니다. 이전 촬영에서는 목표 저장과 크루 표시를 확인했고 AI 코스 생성 중 오류가 발생했습니다. 이후 요청 시간 제한을 수정한 로컬 시연에서는 코스 후보 생성·선택과 체크인 완료까지 확인했습니다. 후보 선택 장면은 촬영하지 못했습니다. [시연 범위와 화면 보기](https://github.com/fevvbbwg/checkinclub-portfolio/blob/main/USER_APP.md)

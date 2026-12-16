@@ -151,8 +151,6 @@ export function AdminShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     const isDark = localStorage.getItem("admin-theme") === "dark";
     document.documentElement.dataset.theme = isDark ? "dark" : "light";
-    // Hydrate the theme control from the browser-only persisted preference after mount.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDarkMode(isDark);
   }, []);
 

@@ -3,17 +3,17 @@
 <p align="center"><strong>사용자 앱과 관리자 웹이 함께 쓰는 데이터와 운영 로직</strong></p>
 
 <p align="center">
-  <a href="../README.md">전체 프로젝트</a> ·
-  <a href="../app/README.md">사용자 앱</a> ·
+  <a href="https://github.com/fevvbbwg/checkinclub-portfolio">전체 프로젝트</a> ·
+  <a href="https://github.com/fevvbbwg/checkinclub-app">사용자 앱</a> ·
   <strong>백엔드</strong> ·
-  <a href="../admin/README.md">관리자 웹</a>
+  <a href="https://github.com/fevvbbwg/checkinclub-admin">관리자 웹</a>
 </p>
 
 # CheckInClub · 백엔드
 
 **목표·체크인·크루 활동을 저장하고, 관리자 운영 화면에 필요한 API를 제공하는 서버**
 
-CheckInClub은 사용자가 목표를 작은 행동으로 나누어 체크인하고, 크루와 함께 진행 상황을 공유하는 서비스입니다. 이 폴더는 [사용자 앱](../app/README.md)과 [관리자 웹](../admin/README.md)이 함께 사용하는 서버의 공개용 코드 사본입니다.
+CheckInClub은 사용자가 목표를 작은 행동으로 나누어 체크인하고, 크루와 함께 진행 상황을 공유하는 서비스입니다. 이 서버는 [사용자 앱](https://github.com/fevvbbwg/checkinclub-app)과 [관리자 웹](https://github.com/fevvbbwg/checkinclub-admin)이 함께 사용합니다.
 
 ## 한눈에 보는 데이터 흐름
 
@@ -84,4 +84,4 @@ Java 21 · Spring Boot 3.2 · Spring Security · Spring Data JPA · PostgreSQL �
 .\gradlew.bat bootJar
 ```
 
-이 저장소의 README는 구조와 실행 방법을 소개합니다. 실제 운영 데이터나 성능 수치는 포함하지 않았습니다. 앱 화면과 운영 화면은 [전체 프로젝트 포트폴리오](../README.md)에서 볼 수 있습니다.
+이 저장소의 README는 구조와 실행 방법을 소개합니다. 실제 운영 데이터나 성능 수치는 포함하지 않았습니다. 앱 화면과 운영 화면은 [전체 프로젝트 포트폴리오](https://github.com/fevvbbwg/checkinclub-portfolio)에서 볼 수 있습니다.

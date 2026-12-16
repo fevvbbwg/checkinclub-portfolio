@@ -75,7 +75,7 @@ export default function PushPage() {
         testOnly,
         ...(testOnly ? { testUserId: Number(testUserId) } : {}),
       });
-      setMessage(`대상 ${result.recipientCount}명 · Expo 접수 ${result.acceptedCount}명 · 요청 실패 ${result.failedCount}명. 실제 기기 수신은 아직 확인되지 않았습니다.`);
+      setMessage(`${result.recipientCount}명에게 발송 요청을 기록했습니다. 기기 수신 결과를 뜻하지는 않습니다.`);
       if (!testOnly) { setTitle(""); setBody(""); setDeepLink(""); }
       await refresh();
     } catch (cause) { setError(cause instanceof Error ? cause.message : "푸시 발송 요청에 실패했습니다."); }
@@ -110,6 +110,6 @@ export default function PushPage() {
       {!readiness?.ready && <p className="text-xs text-amber-800">서버 설정과 앱 푸시 토큰이 준비되기 전까지 발송과 테스트 발송은 차단됩니다.</p>}
     </form>
 
-    <section><h2 className="mb-3 text-sm font-bold text-slate-800">발송 요청 기록</h2><p className="mb-2 text-xs text-slate-500">Expo 접수는 기기 수신을 뜻하지 않습니다.</p><div className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">{loading ? <p className="p-8 text-center text-sm text-slate-400">불러오는 중...</p> : history.length ? history.map((item) => <article key={item.id} className="p-4"><div className="flex flex-wrap items-center justify-between gap-2"><p className="font-semibold text-slate-900">{item.title}</p><span className="text-xs text-slate-500">{item.status === "EXPO_ACCEPTED" ? "Expo 접수" : item.status === "EXPO_FAILED" ? "Expo 요청 실패" : item.status === "PARTIAL" ? "일부 실패" : item.status === "NO_RECIPIENTS" ? "대상 없음" : item.status} · {item.metadata || "수신 정보 없음"}</span></div><p className="mt-2 text-sm text-slate-600">{item.content}</p><p className="mt-2 text-[11px] text-slate-400">{item.actorName} · {item.createdAt ? new Date(item.createdAt).toLocaleString("ko-KR") : ""}</p></article>) : <p className="p-8 text-center text-sm text-slate-400">발송 요청 기록이 없습니다.</p>}</div></section>
+    <section><h2 className="mb-3 text-sm font-bold text-slate-800">발송 요청 기록</h2><div className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">{loading ? <p className="p-8 text-center text-sm text-slate-400">불러오는 중...</p> : history.length ? history.map((item) => <article key={item.id} className="p-4"><div className="flex flex-wrap items-center justify-between gap-2"><p className="font-semibold text-slate-900">{item.title}</p><span className="text-xs text-slate-500">{item.status} · {item.metadata || "수신 정보 없음"}</span></div><p className="mt-2 text-sm text-slate-600">{item.content}</p><p className="mt-2 text-[11px] text-slate-400">{item.actorName} · {item.createdAt ? new Date(item.createdAt).toLocaleString("ko-KR") : ""}</p></article>) : <p className="p-8 text-center text-sm text-slate-400">발송 요청 기록이 없습니다.</p>}</div></section>
   </div>;
 }

@@ -94,7 +94,7 @@ export function AdminStatsPage({ kind }: { kind: Kind }) {
     if (kind === "checkins") return [
       { label: "기간 내 체크인", value: stats.checkins, href: "/checkins" },
       { label: "기간 내 참여 회원", value: stats.activeMembers, href: "/users" },
-      { label: "일평균 체크인", value: Math.round(stats.checkins / period * 10) / 10, hint: `${period}일 기준` },
+      { label: "일평균 체크인", value: Math.round(stats.checkins / period), hint: `${period}일 기준` },
       { label: "누적 체크인", value: summary?.totalCheckins ?? 0, href: "/checkins" },
     ];
     return [
@@ -172,8 +172,8 @@ export function AdminStatsPage({ kind }: { kind: Kind }) {
 
     {kind === "users" && <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4"><div><h2 className="text-sm font-bold text-slate-900">참여율이 낮거나 활동이 줄어든 크루</h2><p className="mt-1 text-xs text-slate-500">참여율 50% 미만 또는 직전 기간 대비 10%p 이상 감소한 크루입니다.</p></div><Link href="/crews/inactive" className="text-xs font-semibold text-blue-700">비활성 크루 보기 <ArrowUpRight size={13} className="inline"/></Link></div>
-      {data?.lowParticipationCrews.length ? <div className="divide-y divide-slate-100">{data.lowParticipationCrews.slice(0, 10).map((crew) => <Link key={crew.crewId} href={`/crews/${crew.crewId}`} className="flex flex-wrap items-center gap-3 px-5 py-3 hover:bg-slate-50"><span className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-800">{crew.crewName}</span><span className="text-xs text-slate-500">참여 {crew.activeMembers}/{crew.currentMembers}명 · 직전 {crew.previousActiveMembers}명</span><strong className={`w-16 text-right text-sm ${crew.participationRate < 25 ? "text-rose-700" : "text-slate-700"}`}>{crew.participationRate}%</strong><span className={`w-16 text-right text-xs font-semibold ${crew.participationChangePercentagePoints < 0 ? "text-rose-700" : "text-emerald-700"}`}>{crew.participationChangePercentagePoints > 0 ? "+" : ""}{crew.participationChangePercentagePoints}%p</span><ArrowUpRight size={14} className="text-slate-400"/></Link>)}</div> : <p className="p-8 text-center text-sm text-slate-400">조건에 해당하는 크루가 없습니다.</p>}
-      <p className="border-t border-slate-100 px-5 py-3 text-[11px] text-slate-400">현재 가입한 크루원과 해당 크루 목표의 체크인을 기준으로 집계합니다.</p>
+      {data?.lowParticipationCrews.length ? <div className="divide-y divide-slate-100">{data.lowParticipationCrews.slice(0, 10).map((crew) => <Link key={crew.crewId} href={`/crews/${crew.crewId}`} className="flex flex-wrap items-center gap-3 px-5 py-3 hover:bg-slate-50"><span className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-800">{crew.crewName}</span><span className="text-xs text-slate-500">참여 {crew.activeMembers}/{crew.currentMembers}명 · 직전 {crew.previousActiveMembers}명</span><strong className={`w-16 text-right text-sm ${crew.participationRate < 25 ? "text-rose-700" : "text-slate-700"}`}>{crew.participationRate}%</strong><span className={`w-16 text-right text-xs font-semibold ${crew.participationChangePercentagePoints < 0 ? "text-rose-700" : "text-emerald-700"}`}>{crew.participationChangePercentagePoints > 0 ? "+" : ""}{crew.participationChangePercentagePoints}%p</span><ArrowUpRight size={14} className="text-slate-400"/></Link>)}</div> : <p className="p-8 text-center text-sm text-slate-400">참여 크루가 없습니다.</p>}
+      <p className="border-t border-slate-100 px-5 py-3 text-[11px] text-slate-400">현재 인원 기준이며, 과거에 탈퇴한 회원의 체크인이 포함될 수 있습니다.</p>
     </section>}
 
     {kind === "reports" && <section className="grid gap-5 xl:grid-cols-2">
@@ -190,6 +190,6 @@ function chartValues(kind: Kind, item: AdminStatsAnalytics["dailyTrend"][number]
 }
 
 function reportTypeLabel(type: string) {
-  const labels: Record<string, string> = { CHECKIN: "체크인", USER: "회원", CREW: "크루", GOAL: "목표", OTHER: "기타", 기타: "기타" };
+  const labels: Record<string, string> = { CHECKIN: "체크인", USER: "회원", CREW: "크루", GOAL: "목표", 기타: "기타" };
   return labels[type] ?? type;
 }

@@ -154,7 +154,7 @@ export function AdminRecordsPage({ type, eyebrow, title, description, canCreate 
             <article key={record.id} className="flex flex-wrap items-start justify-between gap-4 p-4">
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2"><h2 className="text-sm font-semibold text-slate-900">{record.title}</h2><span className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-600">{record.status}</span><span className="text-[11px] text-slate-400">#{record.id}</span></div>
-                {record.content && !["USER_ACTIVITY", "ADMIN_SESSION"].includes(record.recordType) && <p className="mt-2 whitespace-pre-wrap text-sm text-slate-600">{record.content}</p>}
+                {record.content && <p className="mt-2 whitespace-pre-wrap text-sm text-slate-600">{record.content}</p>}
                 <p className="mt-2 text-[11px] text-slate-400">{record.actorName || "—"} · {record.createdAt ? new Date(record.createdAt).toLocaleString("ko-KR") : "시간 정보 없음"}{record.relatedId ? ` · 관련 ID ${record.relatedId}` : ""}</p>
               </div>
               {!readOnly && <div className="flex items-center gap-2">
