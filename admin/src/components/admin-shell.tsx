@@ -125,6 +125,19 @@ function getServerAuthSnapshot() {
   return false;
 }
 
+function subscribeToTheme(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener("admin-theme-change", callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("admin-theme-change", callback);
+  };
+}
+
+function getThemeSnapshot() {
+  return localStorage.getItem("admin-theme") === "dark";
+}
+
 function subscribeToHydration() {
   return () => undefined;
 }
@@ -141,7 +154,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
-  const [darkMode, setDarkMode] = useState(false);
+  const darkMode = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, getServerAuthSnapshot);
   const [openSubmenu, setOpenSubmenu] = useState<string | null>("2. 권한 & 인증");
   const [mobileMenuPath, setMobileMenuPath] = useState<string | null>(null);
   const mobileMenuOpen = mobileMenuPath === pathname;
@@ -149,16 +162,14 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const authenticated = useSyncExternalStore(subscribeToAuth, getAuthSnapshot, getServerAuthSnapshot);
 
   useEffect(() => {
-    const isDark = localStorage.getItem("admin-theme") === "dark";
-    document.documentElement.dataset.theme = isDark ? "dark" : "light";
-    setDarkMode(isDark);
-  }, []);
+    document.documentElement.dataset.theme = darkMode ? "dark" : "light";
+  }, [darkMode]);
 
   const toggleTheme = () => {
     const nextTheme = darkMode ? "light" : "dark";
     document.documentElement.dataset.theme = nextTheme;
     localStorage.setItem("admin-theme", nextTheme);
-    setDarkMode(nextTheme === "dark");
+    window.dispatchEvent(new Event("admin-theme-change"));
   };
 
   useEffect(() => {

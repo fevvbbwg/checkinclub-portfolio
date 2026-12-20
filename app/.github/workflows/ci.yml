@@ -1,0 +1,30 @@
+name: App checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  android-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx expo install --check
+      - run: npx tsc --noEmit --pretty false
+      - run: npx expo export --platform android --output-dir /tmp/checkinclub-export
+      - run: npx expo prebuild --platform android --no-install
+      - name: Build standalone Android APK
+        working-directory: android
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --max-workers=2
+      - name: Upload standalone Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: checkinclub-android-release
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 7

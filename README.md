@@ -8,9 +8,9 @@
 
 ### 팀 프로젝트에서 내가 맡은 일
 
-- **관리자 웹과 API 연동** — 회원·크루·체크인 운영 화면의 조회와 조치 흐름을 정리하고, 백엔드의 관리자 통계·크루 피드 API를 개선함. [관리자 코드](./admin) · [백엔드 코드](./backend)
-- **사용자 앱의 실행 흐름 개선** — AI 코스 생성 요청이 시간 제한으로 끊기고, 행동 상세에서 오늘의 체크인 할 일 ID가 비어 있던 문제를 수정함. [앱 요청 코드](./app/src/services/ActionService.ts) · [할 일 생성 코드](./backend/src/main/java/com/checkinclub/checkinclub_back/domain/personal/action/service/ActionService.java)
-- **실제 동작 확인** — Android 에뮬레이터에서 코스 선택 후 체크인 완료까지 확인하고, 앱 타입 검사와 백엔드 테스트를 통과함. [체크인 완료 화면](screenshots/app-checkin-complete.png)
+- **관리자 운영 통계 보완** — 기간별 통계를 실제 저장된 체크인·목표·신고·회원 요청으로 집계하고, 기록이 없어 계산할 수 없는 신고 처리 시간과 과거 크루 참여율은 알 수 없음으로 표시함. [관리자 화면 코드](./admin/src/components/admin-stats-page.tsx) · [통계 API](./backend/src/main/java/com/checkinclub/checkinclub_back/api/AdminStatsController.java)
+- **앱과 백엔드 흐름 보완** — AI 코스 생성 요청의 제한 시간과 오늘 체크인 할 일 연결을 바로잡고, 사진 변환 경로 및 일일 체크인 동시 생성 검증을 보강함. [앱 요청 코드](./app/src/services/ActionService.ts) · [사진 처리 코드](./app/src/services/checkinService.ts) · [백엔드 할 일 코드](./backend/src/main/java/com/checkinclub/checkinclub_back/domain/personal/checkin/service/DailyCheckinTaskService.java)
+- **직접 실행과 자동 검사** — JS 번들이 포함된 Android Release APK를 에뮬레이터에서 실행했고, 앱 타입 검사·백엔드 테스트·관리자 빌드와 화면 검사를 통과함. [체크인 완료 화면](screenshots/app-checkin-complete.png)
 
 > **사용자 앱** Expo · React Native · TypeScript<br>
 > **백엔드** Java 21 · Spring Boot · PostgreSQL<br>
@@ -205,15 +205,15 @@ Long todayTaskId = dailyCheckinTaskRepository
 | :---: | :---: |
 | <img src="screenshots/admin-dashboard.jpg" width="620" alt="미처리 업무와 지표가 보이는 관리자 대시보드"> | <img src="screenshots/admin-report-stats.jpg" width="620" alt="기간별 신고 접수와 처리 상태 통계"> |
 
-대시보드는 미처리 신고, 회원 요청, 앱 의견을 우선 보여줌. 통계는 접수와 처리 추이를 기간별로 읽게 함. 사용자가 앱에서 체크인·피드·신고를 남기면 서버에 기록되고, 관리자는 해당 목록에서 확인·조치함. 위 두 캡처는 앱 화면과 다른 시점에 촬영했으므로 **한 번의 연속 동작을 증명하는 사진으로 쓰지 않음**.
+대시보드는 미처리 신고, 회원 요청, 앱 의견을 우선 보여줌. 통계 API는 최대 90일 범위에서 저장된 체크인·목표·신고·회원 요청을 집계함. 신고 완료 시각과 과거 크루 멤버십 이력이 없어 평균 처리 시간과 크루별 참여율은 수치로 만들지 않고 화면에서도 사용할 수 없다고 안내함. 위 두 캡처는 앱 화면과 다른 시점에 촬영했으므로 **한 번의 연속 동작을 증명하는 사진으로 쓰지 않음**.
 
 ---
 
 ## 05. 확인한 범위와 남은 점검
 
-**직접 확인함** — Android 에뮬레이터 로그인, 목표 저장·조회, AI 코스 후보 생성·선택, 행동 상세, 체크인 완료와 서버 기록, 크루 생성 후 앱 표시, AI 브리핑 조회, 로컬 관리자 대시보드·통계 표시.
+**직접 확인함** — 새 Android Release APK의 JS 번들 포함 여부와 에뮬레이터 첫 화면 실행, 앱 타입 검사와 JS 내보내기, 백엔드 전체 H2 테스트, 관리자 lint·빌드·브라우저 테스트. GitHub Actions에서도 앱·백엔드·관리자 검사가 통과함. 목표 저장과 체크인, 크루 표시 및 AI 브리핑의 기존 흐름은 로컬 서버 환경에서 앞서 확인한 범위임.
 
-**추가 점검 중** — 이번 계정에서 피드·리포트의 누적 데이터 화면과 관리자 화면의 동시 갱신 장면은 촬영하지 못함. 외부 설정이 필요한 실제 휴대폰 푸시 수신도 이 포트폴리오에서 검증했다고 주장하지 않음.
+**추가 점검 필요** — 이번 Release APK 확인 때 로컬 백엔드가 실행 중이지 않아 로그인 이후 화면은 다시 검증하지 않음. 실기기 푸시 수신과 피드·리포트 누적 데이터의 전체 흐름도 이 검증에 포함하지 않음. 앱 lint에는 기존 파일에서 발생하는 오류가 남아 있어 자동 검사 통과로 표시하지 않음.
 
 캡처의 계정·목표·크루·수치는 개발용 데이터임. 앱 화면 상단의 회색 톱니는 Expo 개발 도구임.
 

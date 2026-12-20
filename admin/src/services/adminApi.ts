@@ -221,7 +221,7 @@ export interface AdminStatsAnalytics {
     openReports: number;
     repeatedReportTargets: number;
     reportsWithResolutionTime: number;
-    averageReportResolutionHours: number;
+    averageReportResolutionHours: number | null;
     dataRequests: number;
   };
   dailyTrend: {
@@ -242,7 +242,7 @@ export interface AdminStatsAnalytics {
     participationRate: number;
     previousActiveMembers: number;
     participationChangePercentagePoints: number;
-  }[];
+  }[] | null;
   reportCategories: { type: string; count: number }[];
 }
 
