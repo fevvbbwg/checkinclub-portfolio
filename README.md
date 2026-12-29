@@ -1,6 +1,6 @@
 # CheckInClub
 
-> 개인 개발 포트폴리오: [fevvbbwg Portfolio](https://fevvbbwg.github.io/checkinclub-portfolio/) — GitHub Pages 배포가 활성화되면 열 수 있습니다.
+> 개인 개발 포트폴리오: [fevvbbwg Portfolio](https://fevvbbwg.github.io/checkinclub-portfolio/)
 
 ### 목표를 오늘의 행동으로 바꾸는 AI 코칭 서비스
 
@@ -17,9 +17,9 @@
 > **관리자 웹** Next.js · SSE<br>
 > **AI** GPT 모델(Tigris AI+ 게이트웨이) → Llama 3.3 70B(Groq) → Llama 3(Ollama) 대체 경로
 
-화면 설명과 실제 코드를 이 저장소에 함께 정리함.
+화면 설명과 코드 사본을 이 저장소에 함께 정리했습니다. 최신 개발 코드는 아래 원본 저장소를 확인해 주세요. 앱 사본 기준 커밋: `88a35c7`.
 
-[사용자 앱 코드](./app) · [백엔드 코드](./backend) · [관리자 웹 코드](./admin) · [앱 기능·설계 깊게 보기](APP_DEEP_DIVE.md)
+[사용자 앱 최신 코드](https://github.com/fevvbbwg/checkinclub-app) · [백엔드 최신 코드](https://github.com/fevvbbwg/checkinclub-backend) · [관리자 웹 최신 코드](https://github.com/fevvbbwg/checkinclub-admin) · [앱 기능·설계 깊게 보기](APP_DEEP_DIVE.md)
 
 ---
 
